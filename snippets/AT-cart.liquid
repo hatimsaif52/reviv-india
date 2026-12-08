@@ -111,6 +111,16 @@
       window.__atCartQ.push('open');
       document.dispatchEvent(new CustomEvent('at:cart-open'));
     }, true);
+    /* Plain add-to-cart forms that no theme script handles (home page showcase etc.) would post to /cart.
+       Runs last (window, bubble), so ajax product forms that already preventDefault are untouched. */
+    window.addEventListener('submit', function (e) {
+      var f = e.target;
+      if (e.defaultPrevented || !f || !f.getAttribute || !/\/cart\/add/.test(f.getAttribute('action') || '')) return;
+      e.preventDefault();
+      fetch('/cart/add.js', { method: 'POST', body: new FormData(f), headers: { 'Accept': 'application/json' } })
+        .then(function (r) { if (!r.ok) throw r; })
+        .catch(function () { HTMLFormElement.prototype.submit.call(f); });
+    });
     /* Old bundle and creator pages ask xBoost to open; answer that too */
     document.addEventListener('xboost-need-refresh-and-open-cart', function () {
       window.__atCartQ.push('open');
