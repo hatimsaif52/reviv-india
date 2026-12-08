@@ -31,6 +31,8 @@
   .at-cart .at-cart__toast{top:6.4rem;bottom:auto}
   @media (max-height:560px){.at-cart .at-cart__save,.at-cart .at-cart__fine{display:none}}
   /* India: Checkout is a real form button (Razorpay Magic Checkout listens for name=checkout) */
+  /* the theme's old 'added to cart' popup still fires on add; our drawer replaces it */
+  cart-notification,#cart-notification{display:none!important}
   .at-cart .at-cart__cform{margin:0}
   .at-cart button.at-cart__checkout{width:100%;border:0;cursor:pointer;font-family:inherit;-webkit-appearance:none;appearance:none}
 </style>
