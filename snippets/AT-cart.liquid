@@ -1,0 +1,119 @@
+{%- comment -%}
+  AT-cart: Reviv cart drawer (replaces xBoost slide cart).
+  Speed: no app script. Markup is an empty shell, CSS loads non-blocking,
+  JS is deferred. Contents are built from /cart.js on first open.
+  Recommendations: shop metafield reviv.cart_recs (JSON {handle:[handles]}) overrides
+  the defaults in at-cart.js, so a nightly job can re-rank them from orders.
+{%- endcomment -%}
+{%- liquid
+  assign at_handles = 'rd2-revivday-daytime-mouthguard,1-year-subscription-only,r3-revivthree-without-support,reviv-two' | split: ','
+  assign at_b2b = false
+  if customer != null and customer.b2b?
+    assign at_b2b = true
+  endif
+-%}
+<link rel="stylesheet" href="{{ 'at-cart.css' | asset_url }}" media="print" onload="this.media='all'">
+<style>
+  /* v2 2026-12-07: head and foot pinned, only the middle list scrolls, so Secure checkout is on screen at every phone height (fix for the 413x704 cut-off). Theme root font is 10px, so 1rem = 10px here. Prefixed with .at-cart so it wins over at-cart.css, which loads later. */
+  .at-cart .at-cart__panel{bottom:0;height:100%;height:100dvh;max-height:100%;overflow:hidden;box-sizing:border-box}
+  .at-cart .at-cart__body{display:grid!important;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);flex:1 1 auto;height:100%;min-height:0;max-height:100%;overflow:hidden}
+  .at-cart .at-cart__body>.at-cart__loading,.at-cart .at-cart__body>.at-cart__empty{grid-row:2;overflow-y:auto;min-height:0}
+  .at-cart .at-cart__head,.at-cart .at-cart__foot{position:relative!important;inset:auto!important;margin:0!important;flex:none;min-height:0}
+  .at-cart .at-cart__head{grid-row:1}
+  .at-cart .at-cart__scroll{grid-row:2;flex:none;min-height:0;max-height:none;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .at-cart .at-cart__foot{grid-row:3;padding:1.4rem 2rem calc(1.4rem + env(safe-area-inset-bottom))}
+  .at-cart .at-cart__checkout{margin-top:1.2rem;height:5.4rem}
+  .at-cart .at-cart__toast{bottom:clamp(12rem,24dvh,15rem)}
+  @media (max-height:740px){.at-cart .at-cart__head{padding:1rem 1.6rem .8rem}.at-cart .at-cart__head h2{font-size:1.8rem}.at-cart .at-cart__foot{padding:1rem 1.6rem calc(1rem + env(safe-area-inset-bottom))}.at-cart .at-cart__row strong{font-size:1.8rem}.at-cart .at-cart__checkout{height:4.8rem;margin-top:.8rem;font-size:1.6rem}.at-cart .at-cart__fine{margin-top:.6rem}}
+  /* Theme preview only: keep the drawer above Shopify preview bar so Checkout is not hidden behind it. */
+  body:has(#PBarNextFrameWrapper) .at-cart{bottom:6.8rem}
+  /* toast sits at the top so it never covers Secure checkout. */
+  .at-cart .at-cart__toast{top:6.4rem;bottom:auto}
+  @media (max-height:560px){.at-cart .at-cart__save,.at-cart .at-cart__fine{display:none}}
+  /* India: Checkout is a real form button (Razorpay Magic Checkout listens for name=checkout) */
+  .at-cart .at-cart__cform{margin:0}
+  .at-cart button.at-cart__checkout{width:100%;border:0;cursor:pointer;font-family:inherit;-webkit-appearance:none;appearance:none}
+</style>
+<div id="at-cart" class="at-cart" aria-hidden="true" hidden>
+  <div class="at-cart__scrim" data-at-close></div>
+  <aside class="at-cart__panel" role="dialog" aria-modal="true" aria-label="Your cart" tabindex="-1">
+    <div class="at-cart__body" id="at-cart-body"></div>
+  </aside>
+</div>
+<script type="application/json" id="at-cart-data">
+{
+  "moneyFormat": {{ shop.money_format | json }},
+  "country": {{ localization.country.iso_code | json }},
+  "b2b": {{ at_b2b }},
+  "recs": {% if shop.metafields.reviv.cart_recs.value != blank %}{{ shop.metafields.reviv.cart_recs.value | json }}{% else %}null{% endif %},
+  "products": {
+    {%- for h in at_handles -%}
+      {%- assign p = all_products[h] -%}
+      {%- if p.id -%}
+        {{ h | json }}: {
+          "title": {{ p.title | json }},
+          "url": {{ p.url | json }},
+          "img": {{ p.featured_image | image_url: width: 200 | json }},
+          "available": {{ p.available }},
+          "variants": [
+            {%- for v in p.variants -%}
+              {"id": {{ v.id }}, "t": {{ v.title | json }}, "p": {{ v.price }}, "c": {{ v.compare_at_price | default: 0 }}, "a": {{ v.available }}}{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          ]
+        }
+      {%- else -%}
+        {{ h | json }}: null
+      {%- endif -%}
+      {%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  }
+}
+</script>
+<script>
+  /* Tiny early hook: notice cart changes made by any script before at-cart.js loads. */
+  (function () {
+    if (window.__atCartHook) return;
+    window.__atCartHook = true;
+    window.__atCartQ = [];
+    var push = function (url) {
+      if (!url) return;
+      var u = String(url), t;
+      if (/\/cart\/add/.test(u)) t = 'add';
+      else if (/\/cart\/(change|update|clear)/.test(u)) t = 'change';
+      else return;
+      window.__atCartQ.push(t);
+      document.dispatchEvent(new CustomEvent('at:cart-changed', { detail: { type: t } }));
+    };
+    var of = window.fetch;
+    if (of) {
+      window.fetch = function (input, init) {
+        var url = typeof input === 'string' ? input : (input && input.url);
+        return of.apply(this, arguments).then(function (r) {
+          if (r && r.ok && !(init && init.headers && init.headers['X-AT-Cart'])) push(url);
+          return r;
+        });
+      };
+    }
+    var oo = XMLHttpRequest.prototype.open, os = XMLHttpRequest.prototype.send;
+    XMLHttpRequest.prototype.open = function (m, url) { this.__atUrl = url; return oo.apply(this, arguments); };
+    XMLHttpRequest.prototype.send = function () {
+      var x = this;
+      x.addEventListener('load', function () { if (x.status >= 200 && x.status < 300) push(x.__atUrl); });
+      return os.apply(this, arguments);
+    };
+    /* Header cart icon opens the drawer instead of going to /cart */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('#cart-icon-bubble, a[href="/cart"].header__icon--cart, [data-at-open-cart]');
+      if (!a || e.metaKey || e.ctrlKey) return;
+      e.preventDefault();
+      window.__atCartQ.push('open');
+      document.dispatchEvent(new CustomEvent('at:cart-open'));
+    }, true);
+    /* Old bundle and creator pages ask xBoost to open; answer that too */
+    document.addEventListener('xboost-need-refresh-and-open-cart', function () {
+      window.__atCartQ.push('open');
+      document.dispatchEvent(new CustomEvent('at:cart-open'));
+    });
+  })();
+</script>
+<script src="{{ 'at-cart.js' | asset_url }}" defer="defer"></script>
