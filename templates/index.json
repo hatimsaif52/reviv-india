@@ -93,6 +93,7 @@
         },
         "p3": {
           "type": "product",
+          "disabled": true,
           "settings": {
             "product": "reviv-one-without-support",
             "badge": "NEW · CLEAR",
