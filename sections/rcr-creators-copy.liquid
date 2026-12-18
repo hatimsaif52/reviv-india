@@ -3,17 +3,33 @@
 <style>
 #rcr{--bg:#000000; --s1:#181818; --s2:#1F1F1F; --s3:#272727; --line:#313131;--text:#FFFFFF; --muted:#A3A3A3; --gold:#D4A24C; --gold-ink:#131209;--ease:cubic-bezier(0.22,1,0.36,1);}#rcr *{box-sizing:border-box;margin:0;padding:0}#rcr{background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}#rcr a{color:inherit}#rcr img,#rcr video{display:block;max-width:100%}#rcr .skip{position:absolute;left:16px;top:-64px;background:var(--gold);color:var(--gold-ink);padding:8px 12px;border-radius:8px;z-index:100;transition:transform .3s var(--ease)}#rcr .skip:focus{top:16px}#rcr :focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:8px}#rcr .heading-1{font-size:60px;line-height:60px;font-weight:600;letter-spacing:-0.02em}#rcr .heading-2{font-size:48px;line-height:48px;font-weight:600;letter-spacing:-0.02em}#rcr .heading-3{font-size:36px;line-height:40px;font-weight:600;letter-spacing:-0.01em}#rcr .heading-5{font-size:24px;line-height:32px;font-weight:600}#rcr .title-2{font-size:18px;line-height:28px;font-weight:500}#rcr .title-3{font-size:16px;line-height:24px;font-weight:500}#rcr .body-3{font-size:16px;line-height:24px;font-weight:400}#rcr .body-5{font-size:14px;line-height:20px;font-weight:500}#rcr .body-6{font-size:14px;line-height:20px;font-weight:400}#rcr .button-md{font-size:16px;line-height:24px;font-weight:600}#rcr .button-sm{font-size:14px;line-height:20px;font-weight:600}#rcr .caption-3{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}#rcr .caption-5{font-size:12px;line-height:16px;font-weight:400}#rcr h1,#rcr h2,#rcr h3{text-wrap:balance}#rcr p{text-wrap:pretty}#rcr .muted{color:var(--muted)}#rcr .gold{color:var(--gold)}@media (max-width:720px){#rcr .heading-1{font-size:36px;line-height:40px}#rcr .heading-2{font-size:30px;line-height:36px}#rcr .heading-3{font-size:30px;line-height:36px}}#rcr .wrap{max-width:1120px;margin:0 auto;padding:0 16px}#rcr section{padding:96px 0}@media (max-width:720px){#rcr section{padding:64px 0}}#rcr nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:24px;padding:8px 16px;border-radius:9999px;background:rgba(24,24,24,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);white-space:nowrap}#rcr nav .logo{font-weight:700;letter-spacing:.12em;font-size:14px;line-height:20px}#rcr nav .links{display:flex;gap:16px}#rcr nav .links a{text-decoration:none;color:var(--muted);transition:color .3s var(--ease)}#rcr nav .links a:hover{color:var(--text)}@media (max-width:560px){#rcr nav .links{display:none}}#rcr .btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:9999px;text-decoration:none;border:0;cursor:pointer;transition:transform .3s var(--ease),background-color .3s var(--ease),opacity .3s var(--ease)}#rcr .btn:active{transform:scale(.98)}#rcr .btn-gold{background:var(--gold);color:var(--gold-ink)}#rcr .btn-gold:hover{background:#E0B35F}#rcr .btn-lg{padding:12px 24px}#rcr .btn-ghost{background:var(--s2);color:var(--text);border:1px solid var(--line)}#rcr .btn-ghost:hover{background:var(--s3)}#rcr .hero{padding:144px 0 48px;text-align:center}#rcr .hero h1{max-width:680px;margin:0 auto;background:linear-gradient(90deg,#FFFFFF,#9B9B9B);-webkit-background-clip:text;background-clip:text;color:transparent}#rcr .hero .sub{max-width:680px;margin:24px auto 0}#rcr .hero .cta{margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}#rcr .flags{margin-top:24px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}#rcr .pill{padding:4px 12px;border-radius:9999px;background:var(--s1);border:1px solid var(--line)}#rcr .pill.new{border-color:var(--gold);color:var(--gold)}#rcr .wall{margin-top:64px;overflow:hidden;display:grid;gap:12px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}#rcr .row{display:flex;gap:12px;width:max-content;animation:rcr-slide 80s linear infinite}#rcr .row.r2{animation-direction:reverse;animation-duration:95s}#rcr .wall:hover .row{animation-play-state:paused}@keyframes rcr-slide{to{transform:translateX(-50%)}}#rcr .tile{width:150px;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--s2);position:relative;flex:none;cursor:pointer;border:0;padding:0;color:inherit;text-align:left}#rcr .tile video{width:100%;height:100%;object-fit:cover}#rcr .tile .tag{position:absolute;left:8px;bottom:8px;right:8px;padding:4px 8px;border-radius:8px;background:rgba(0,0,0,.6);backdrop-filter:blur(8px)}@media (max-width:720px){#rcr .tile{width:116px}}@media (prefers-reduced-motion:reduce){#rcr .row{animation:none}}#rcr .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:48px}#rcr .stat{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:24px;text-align:left}#rcr .stat b{display:block}@media (max-width:720px){#rcr .stats{grid-template-columns:repeat(2,1fr)}}#rcr .sec-head{max-width:680px}#rcr .sec-head p{margin-top:16px}#rcr .deal{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px}#rcr .card{background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:32px}#rcr .card .big{font-size:48px;line-height:48px;font-weight:600;color:var(--gold);margin:16px 0 12px}#rcr .card ul{list-style:none;margin-top:24px;display:grid;gap:12px}#rcr .card li{display:flex;gap:12px;align-items:flex-start}#rcr .card li svg{flex:none;margin-top:2px}@media (max-width:720px){#rcr .deal{grid-template-columns:1fr}#rcr .card{padding:24px}}#rcr .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:48px}#rcr .step{background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:32px}#rcr .step .n{width:40px;height:40px;border-radius:9999px;display:grid;place-items:center;background:var(--s3);margin-bottom:24px}#rcr .step p{margin-top:8px}@media (max-width:720px){#rcr .steps{grid-template-columns:1fr}}#rcr .filters{display:flex;gap:8px;margin-top:32px;flex-wrap:wrap}#rcr .chip{padding:8px 12px;border-radius:9999px;background:var(--s1);border:1px solid var(--line);color:var(--muted);cursor:pointer;transition:background-color .3s var(--ease),color .3s var(--ease)}#rcr .chip:hover{color:var(--text)}#rcr .chip[aria-pressed=true]{background:var(--text);color:#000;border-color:var(--text)}#rcr .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}@media (max-width:960px){#rcr .grid{grid-template-columns:repeat(3,1fr)}}@media (max-width:640px){#rcr .grid{grid-template-columns:repeat(2,1fr)}}#rcr .cc{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:8px;transition:transform .5s var(--ease)}#rcr .cc:hover{transform:translateY(-4px)}#rcr .cc .vid{aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:var(--s2);position:relative;cursor:pointer;border:0;padding:0;width:100%}#rcr .cc .vid video{width:100%;height:100%;object-fit:cover}#rcr .cc .count{position:absolute;top:8px;right:8px;padding:4px 8px;border-radius:8px;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);display:flex;gap:4px;align-items:center}#rcr .cc .meta{padding:4px 8px 8px}#rcr .cc .meta a{display:inline-flex;gap:4px;align-items:center;margin-top:8px;text-decoration:none;color:var(--gold)}#rcr .cc .meta a:hover{text-decoration:underline}#rcr .skel{background:linear-gradient(90deg,var(--s2),var(--s3),var(--s2));background-size:200% 100%;animation:rcr-sk 1.4s ease-out infinite}@keyframes rcr-sk{to{background-position:-200% 0}}#rcr .reveal{text-align:left}#rcr .reveal h2{max-width:880px}#rcr .reveal .w{color:rgba(255,255,255,.3);transition:color .6s var(--ease)}#rcr .reveal .w.on{color:var(--text)}#rcr .reveal .w.g.on{color:var(--gold)}#rcr .faq{margin-top:48px;display:grid;gap:12px;max-width:800px}#rcr details{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:24px}#rcr summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}#rcr summary::-webkit-details-marker{display:none}#rcr summary svg{flex:none;transition:transform .5s var(--ease)}#rcr details[open] summary svg{transform:rotate(45deg)}#rcr details p{margin-top:12px}#rcr .final{text-align:center}#rcr .final .card{padding:64px 32px}#rcr .final h2{max-width:680px;margin:0 auto}#rcr .final p{max-width:560px;margin:16px auto 32px}#rcr footer{padding:48px 0;border-top:1px solid var(--s2)}#rcr footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}#rcr footer a{text-decoration:none;color:var(--muted)}#rcr footer a:hover{color:var(--text)}#rcr .rise{opacity:0;transform:translateY(32px);transition:opacity .7s var(--ease),transform .7s var(--ease)}#rcr .rise.in{opacity:1;transform:none}@media (prefers-reduced-motion:reduce){#rcr .rise{transform:none;transition:opacity .3s}}#rcr .player{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.94);backdrop-filter:blur(16px);display:none}#rcr .player.open{display:block}#rcr .player .feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}#rcr .player .feed::-webkit-scrollbar{display:none}#rcr .player .slide{height:100%;scroll-snap-align:start;display:grid;place-items:center;padding:64px 16px 24px}#rcr .player .slide video{height:100%;max-height:820px;aspect-ratio:9/16;object-fit:cover;border-radius:24px;background:var(--s1)}#rcr .player .top{position:absolute;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}#rcr .player .top>*{pointer-events:auto}#rcr .player .who{background:rgba(24,24,24,.8);border:1px solid var(--line);border-radius:9999px;padding:8px 16px}#rcr .iconbtn{width:40px;height:40px;border-radius:9999px;display:grid;place-items:center;background:var(--s2);border:1px solid var(--line);color:var(--text);cursor:pointer;transition:background-color .3s var(--ease)}#rcr .iconbtn:hover{background:var(--s3)}#rcr .player .hint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);padding:4px 12px;border-radius:9999px;background:rgba(24,24,24,.8)}#rcr{position:relative;overflow-x:hidden;font-family:Manrope,system-ui,sans-serif}#rcr h1,#rcr h2,#rcr h3,#rcr p,#rcr summary{color:inherit;font-family:inherit;text-transform:none}#rcr .hero{padding-top:64px}#rcr .player{z-index:2147483000}
 </style>
+<style>
+#rcr .eyebrow{color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+#rcr .video-embed{position:relative;max-width:720px;margin:32px auto 0;aspect-ratio:16/9;background:var(--s1);border:1px solid var(--line);border-radius:16px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#rcr .video-embed__play{width:64px;height:64px;border-radius:999px;background:var(--gold);color:var(--gold-ink);border:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#rcr .video-embed__caption{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);white-space:nowrap}
+#rcr .video-caption{text-align:center;margin-top:12px}
+#rcr .deal-4{grid-template-columns:repeat(4,1fr)}
+#rcr .steps-4{grid-template-columns:repeat(4,1fr)}
+#rcr .example-box{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;background:linear-gradient(180deg,rgba(212,162,76,.12),rgba(212,162,76,0));border:1px solid var(--line);border-radius:20px;padding:32px}
+#rcr .example-card{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
+#rcr .example-card--earn{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+#rcr .example-card--earn p.muted{color:var(--gold-ink);opacity:.75}
+#rcr .still-question{margin-top:40px;text-align:center;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:32px;display:flex;flex-direction:column;align-items:center;gap:16px}
+#rcr .faq-tabs{margin-bottom:24px;flex-wrap:wrap}
+@media (max-width:860px){#rcr .deal-4,#rcr .steps-4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:720px){#rcr .deal-4,#rcr .steps-4,#rcr .example-box{grid-template-columns:1fr}}
+</style>
 <div id="rcr">
 <div id="rcr-main">
 <div class="hero">
   <div class="wrap">
-    <h1 class="heading-1">Make one honest video.<br>Earn on every sale it drives.</h1>
-    <p class="sub body-3 muted">We send you a Reviv for free. You film your real experience. We put real ad money behind your video and pay you 5% of every sale it brings in.</p>
+    <p class="eyebrow caption-3">Reviv Creator Program &middot; India</p>
+    <h1 class="heading-1">Make honest videos.<br>Earn on every sale they drive.</h1>
+    <p class="sub body-3 muted">We send you a Reviv R3 for free. You film your real experience. We run your videos as ads from your handle, pay for all the ad spend, and you earn 10% of the revenue from every profitable ad.</p>
     <div class="cta">
-      <a class="btn btn-gold btn-lg button-md" href="#creators">Watch our creators</a>
-    </div>
-    <div class="flags caption-5">
-      <span class="pill">United States</span><span class="pill">United Kingdom</span><span class="pill">Australia</span><span class="pill new">India &middot; new</span>
+      <a class="btn btn-gold btn-lg button-md" href="https://wa.me/918921836971" target="_blank" rel="noopener">Join on WhatsApp</a>
+      <a class="btn btn-ghost btn-lg button-md" href="#faq">Read the FAQ</a>
     </div>
   </div>
   <div class="wall" aria-label="Creator videos">
@@ -21,41 +37,37 @@
     <div class="row r2" id="row2"></div>
   </div>
   <div class="wrap">
-    <div class="stats">
-      <div class="stat"><b class="heading-3">100,000+</b><span class="body-6 muted">Revivs sold worldwide</span></div>
-      <div class="stat"><b class="heading-3" id="nCreators">22</b><span class="body-6 muted">creators with their own Reviv page</span></div>
-      <div class="stat"><b class="heading-3" id="nClips">140+</b><span class="body-6 muted">creator videos running as ads</span></div>
-      <div class="stat"><b class="heading-3">4</b><span class="body-6 muted">countries, India is the newest</span></div>
+    <div class="video-embed" aria-label="Walkthrough video">
+      <button class="video-embed__play" type="button" aria-label="Play walkthrough video">
+        <svg width="22" height="22" viewBox="0 0 256 256" fill="currentColor"><path d="M232.4 114.49a16 16 0 0 1 0 27l-176 101.78a15.91 15.91 0 0 1-16.07-.17A16.11 16.11 0 0 1 32 229.22V26.78a16.11 16.11 0 0 1 8.34-14.1a15.91 15.91 0 0 1 16.09.17Z"/></svg>
+      </button>
+      <p class="body-6 muted video-embed__caption">Walkthrough video goes here</p>
     </div>
+    <p class="caption-5 muted video-caption">How the Reviv Creator Program works, in under 3 minutes</p>
   </div>
 </div>
 
 <section id="deal">
   <div class="wrap">
     <div class="sec-head rise">
-      <h2 class="heading-2">You make the video.<br>We make it work.</h2>
-      <p class="body-3 muted">Most brand deals pay once and disappear. With Reviv your video keeps earning for as long as our ads keep running it.</p>
+      <p class="eyebrow caption-3">The deal at a glance</p>
     </div>
-    <div class="deal">
+    <div class="deal deal-4">
       <div class="card rise">
-        <p class="title-3 muted">Start here</p>
-        <div class="big">Free Reviv</div>
-        <p class="body-3 muted">Pick your guard. We ship it to you, no charge, no strings on what you say about it.</p>
-        <ul class="body-6">
-          <li><svg width="16" height="16" viewBox="0 0 256 256" fill="#D4A24C" aria-hidden="true"><path d="M229.7 77.7l-128 128a8 8 0 0 1-11.4 0l-56-56a8 8 0 0 1 11.4-11.4L96 188.7 218.3 66.3a8 8 0 0 1 11.4 11.4Z"/></svg><span>Use it, then give your honest review</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 256 256" fill="#D4A24C" aria-hidden="true"><path d="M229.7 77.7l-128 128a8 8 0 0 1-11.4 0l-56-56a8 8 0 0 1 11.4-11.4L96 188.7 218.3 66.3a8 8 0 0 1 11.4 11.4Z"/></svg><span>Your words, your style, your honest take</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 256 256" fill="#D4A24C" aria-hidden="true"><path d="M229.7 77.7l-128 128a8 8 0 0 1-11.4 0l-56-56a8 8 0 0 1 11.4-11.4L96 188.7 218.3 66.3a8 8 0 0 1 11.4 11.4Z"/></svg><span>A personal discount code for your followers</span></li>
-        </ul>
+        <p class="title-3 muted">Free R3</p>
+        <p class="body-3 muted">Send us your size and we ship it with a coupon code. You never spend a rupee.</p>
       </div>
       <div class="card rise">
-        <p class="title-3 muted">Then keep earning</p>
-        <div class="big">5% of every sale</div>
-        <p class="body-3 muted">When we run your video as an ad from your handle, you earn 5% of every sale that ad brings in.</p>
-        <ul class="body-6">
-          <li><svg width="16" height="16" viewBox="0 0 256 256" fill="#D4A24C" aria-hidden="true"><path d="M229.7 77.7l-128 128a8 8 0 0 1-11.4 0l-56-56a8 8 0 0 1 11.4-11.4L96 188.7 218.3 66.3a8 8 0 0 1 11.4 11.4Z"/></svg><span>We pay for the ads, you never spend a rupee</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 256 256" fill="#D4A24C" aria-hidden="true"><path d="M229.7 77.7l-128 128a8 8 0 0 1-11.4 0l-56-56a8 8 0 0 1 11.4-11.4L96 188.7 218.3 66.3a8 8 0 0 1 11.4 11.4Z"/></svg><span>Your handle on the ad, so your account grows too</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 256 256" fill="#D4A24C" aria-hidden="true"><path d="M229.7 77.7l-128 128a8 8 0 0 1-11.4 0l-56-56a8 8 0 0 1 11.4-11.4L96 188.7 218.3 66.3a8 8 0 0 1 11.4 11.4Z"/></svg><span>Results shared with you every month</span></li>
-        </ul>
+        <p class="title-3 muted">10%</p>
+        <p class="body-3 muted">Of the revenue from every ad that brings in at least 1.3x what we spend.</p>
+      </div>
+      <div class="card rise">
+        <p class="title-3 muted">Ongoing</p>
+        <p class="body-3 muted">Each ad keeps earning for you for as long as it stays profitable.</p>
+      </div>
+      <div class="card rise">
+        <p class="title-3 muted">Monthly</p>
+        <p class="body-3 muted">Results shared every month, paid out by UPI or bank transfer.</p>
       </div>
     </div>
   </div>
@@ -64,12 +76,38 @@
 <section>
   <div class="wrap">
     <div class="sec-head rise">
-      <h2 class="heading-2">Three steps, nothing complicated</h2>
+      <p class="eyebrow caption-3">How it works</p>
     </div>
-    <div class="steps">
-      <div class="step rise"><div class="n title-3">1</div><h3 class="heading-5">Reply to our message</h3><p class="body-6 muted">Answer the Instagram DM we sent you. We ask your size so the guard fits, then ship it.</p></div>
-      <div class="step rise"><div class="n title-3">2</div><h3 class="heading-5">Use it, then review</h3><p class="body-6 muted">Use it and film your review: what you noticed about your sleep, jaw, face or routine. Phone camera is perfect.</p></div>
-      <div class="step rise"><div class="n title-3">3</div><h3 class="heading-5">We run it, you earn</h3><p class="body-6 muted">You approve it as a partnership ad on Instagram. We put budget behind it and you earn 5% of every sale.</p></div>
+    <div class="steps steps-4">
+      <div class="step rise"><div class="n title-3">1</div><h3 class="heading-5">Get your R3</h3><p class="body-6 muted">Tell us your size on WhatsApp. We ship it to you free, with a coupon code. Delivery takes 4 to 10 days.</p></div>
+      <div class="step rise"><div class="n title-3">2</div><h3 class="heading-5">Make videos</h3><p class="body-6 muted">Film your honest experience: your routine, what you noticed, what you&rsquo;d tell a friend. Phone camera is perfect.</p></div>
+      <div class="step rise"><div class="n title-3">3</div><h3 class="heading-5">We run your ads</h3><p class="body-6 muted">We turn your best videos into ads from your handle and put real budget behind them.</p></div>
+      <div class="step rise"><div class="n title-3">4</div><h3 class="heading-5">You earn</h3><p class="body-6 muted">Every ad that sells at least 1.3x what we spent earns you 10% of its revenue, for as long as it keeps running.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="example">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <p class="eyebrow caption-3">An example</p>
+    </div>
+    <div class="example-box rise">
+      <div class="example-card">
+        <p class="title-3 muted">We spend</p>
+        <p class="heading-3">&#8377;40,000</p>
+        <p class="body-6 muted">on ads running your video</p>
+      </div>
+      <div class="example-card">
+        <p class="title-3 muted">Those ads sell</p>
+        <p class="heading-3">&#8377;52,000</p>
+        <p class="body-6 muted">of Reviv, 1.3x what we spent</p>
+      </div>
+      <div class="example-card example-card--earn">
+        <p class="title-3 muted">You earn</p>
+        <p class="heading-3">&#8377;5,200</p>
+        <p class="body-6 muted">10% of that &#8377;52,000</p>
+      </div>
     </div>
   </div>
 </section>
@@ -90,34 +128,88 @@
   </div>
 </section>
 
-<section class="reveal">
-  <div class="wrap">
-    <h2 class="heading-1" id="tagline">Your honest video, backed by our ad budget, earning you money every time it sells.</h2>
-  </div>
-</section>
 
 <section id="faq">
   <div class="wrap">
     <div class="sec-head rise">
-      <h2 class="heading-2">Before you reply</h2>
+      <p class="eyebrow caption-3">FAQ</p>
+      <h2 class="heading-2">Pick a topic, then tap a question</h2>
     </div>
-    <div class="faq">
-      <details class="rise"><summary class="title-2">Do I need a big following?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">No. We care about how real your video feels, not your follower count. Plenty of our best performing ads come from accounts with a few thousand followers.</p></details>
-      <details class="rise"><summary class="title-2">What does it cost me?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">Nothing. The guard is free and we pay for every ad. You only give us your time and an honest video.</p></details>
-      <details class="rise"><summary class="title-2">How does the 5% work?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">When your video runs as a partnership ad from your handle, every sale that ad brings in earns you 5%. We share the results with you every month and pay out what you earned.</p></details>
-      <details class="rise"><summary class="title-2">Do I have to say good things?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">No. Use it, then give your honest review. Honest videos are the ones that sell, so that is what we want.</p></details>
-      <details class="rise"><summary class="title-2">What is a partnership ad?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">An Instagram ad that shows your handle and your video, paid for by us. You approve it from your Instagram settings and can see it running.</p></details>
-      <details class="rise"><summary class="title-2">What kind of video should I make?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">Talk to camera about what you noticed: your sleep, your jaw, your face, your mornings. Show the guard. Thirty to sixty seconds filmed on your phone is ideal.</p></details>
-      <details class="rise"><summary class="title-2">Which Reviv will I get?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">We will match you to the right guard for your bite once you reply with your size.</p></details>
+    <div class="filters faq-tabs" role="group" aria-label="FAQ topics">
+      <button class="chip body-5 faq-tab" aria-pressed="true" data-topic="all">All</button>
+      <button class="chip body-5 faq-tab" aria-pressed="false" data-topic="about">About &middot; 4</button>
+      <button class="chip body-5 faq-tab" aria-pressed="false" data-topic="earnings">Earnings &middot; 7</button>
+      <button class="chip body-5 faq-tab" aria-pressed="false" data-topic="ads">The ads &middot; 2</button>
+      <button class="chip body-5 faq-tab" aria-pressed="false" data-topic="content">Your content &middot; 4</button>
+      <button class="chip body-5 faq-tab" aria-pressed="false" data-topic="product">The product &middot; 3</button>
+      <button class="chip body-5 faq-tab" aria-pressed="false" data-topic="started">Getting started &middot; 2</button>
+    </div>
+    <div class="faq" id="faqList">
+      <details class="rise" data-topic="about"><summary class="title-2">What is the Reviv Creator Program?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">We send you a free Reviv R3 mouth guard, and you make videos with it. We run your videos as ads from your own Instagram handle and pay for all the ad spend. You keep all the views and followers, and you earn 10% of the revenue your ads bring in.</p></details>
+      <details class="rise" data-topic="about"><summary class="title-2">Who can join?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">Anyone who makes honest, authentic content. There&rsquo;s no follower minimum.</p></details>
+      <details class="rise" data-topic="about"><summary class="title-2">Is there a flat fee for the videos?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">No. This is a performance-based partnership, so you earn a share of the sales your videos bring in.</p></details>
+      <details class="rise" data-topic="about"><summary class="title-2">Do I pay for anything?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">No. The mouth guard is free, and we pay for all the ads.</p></details>
+      <details class="rise" data-topic="earnings"><summary class="title-2">How do I earn?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">Every video you make can become an ad. When an ad is profitable, you earn 10% of the revenue it brings in, for as long as we keep running it.</p></details>
+      <details class="rise" data-topic="earnings"><summary class="title-2">When does an ad count as profitable?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">When it brings in at least 1.3 times what we spend on it. For example, if we spend &#8377;40,000 on your ad and it brings in &#8377;52,000 or more in sales, it qualifies. At &#8377;52,000 in sales, you&rsquo;d earn &#8377;5,200.</p></details>
+      <details class="rise" data-topic="earnings"><summary class="title-2">How long will I keep earning?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">We keep running an ad for as long as it stays profitable, and you earn on it that whole time.</p></details>
+      <details class="rise" data-topic="earnings"><summary class="title-2">Should I make more than one video?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">Yes. Every video is another chance to earn. If you make 10 videos and 3 of them perform well, you earn on those 3 for as long as they keep working.</p></details>
+      <details class="rise" data-topic="earnings"><summary class="title-2">Which sales count?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">Sales from your ads, as tracked in our Meta ads dashboard.</p></details>
+      <details class="rise" data-topic="earnings"><summary class="title-2">How will I see my results?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">We share screenshots showing how much we spent on each of your ads and how much each one brought in.</p></details>
+      <details class="rise" data-topic="earnings"><summary class="title-2">When and how do I get paid?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">At the end of every month, by UPI or bank transfer.</p></details>
+      <details class="rise" data-topic="ads"><summary class="title-2">Will the ads run from my account?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">Yes. They run as partnership ads from your handle, so people see your name and page. You approve them through Instagram, and you never need to share your login or password.</p></details>
+      <details class="rise" data-topic="ads"><summary class="title-2">Do my followers get a discount?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">Yes. We give you a discount code to share with them.</p></details>
+      <details class="rise" data-topic="content"><summary class="title-2">What should I say in my videos?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">Your honest experience, in your own words. Hindi, Hinglish and English all work.</p></details>
+      <details class="rise" data-topic="content"><summary class="title-2">Where can I get content ideas?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">You&rsquo;re free to create your own. We&rsquo;ll also send you a file of videos from creators in India and other countries that are performing well for us, so you can see what works and make it your own.</p></details>
+      <details class="rise" data-topic="content"><summary class="title-2">Do you have real results and testimonials?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">Yes, hundreds of them. See real <a class="gold" style="text-decoration:underline" href="https://getreviv.com/pages/before-and-after-using-reviv" target="_blank" rel="noopener">before-and-after results from Reviv users here</a>.</p></details>
+      <details class="rise" data-topic="content"><summary class="title-2">Do professionals support Reviv?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">Yes. Dental clinics, chiropractors, surgeons and wellness practitioners in several countries use Reviv. You can <a class="gold" style="text-decoration:underline" href="https://getreviv.com/pages/practitioners" target="_blank" rel="noopener">see them here</a>.</p></details>
+      <details class="rise" data-topic="product"><summary class="title-2">Which mouth guard will I get?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">The Reviv R3. It comes in M, L and XL. This short video shows you how to pick your size: <a class="gold" style="text-decoration:underline" href="https://www.youtube.com/watch?v=gmoeX-6gsFg" target="_blank" rel="noopener">R3 Size Guide</a>.</p></details>
+      <details class="rise" data-topic="product"><summary class="title-2">Is it safe?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">Reviv is an FDA Class 1 registered mouth guard for teeth protection and clenching. It&rsquo;s made from food-grade materials, is CPSIA tested, and is free of latex, BPA, phthalates and microplastics. It is a general wellness product and is not intended to diagnose, treat, cure or prevent any condition. Results vary.</p></details>
+      <details class="rise" data-topic="product"><summary class="title-2">I wear braces or have had recent dental work. Can I use it?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">Please check with your dentist or orthodontist first.</p></details>
+      <details class="rise" data-topic="started"><summary class="title-2">How do I join?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">Message us on <a class="gold" style="text-decoration:underline" href="https://wa.me/918921836971" target="_blank" rel="noopener">WhatsApp</a> with your size. We&rsquo;ll send you a coupon code so you can place your order.</p></details>
+      <details class="rise" data-topic="started"><summary class="title-2">How long does delivery take?<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8Z"/></svg></summary><p class="body-6 muted">4 to 10 days, depending on your area.</p></details>
+    </div>
+    <div class="still-question rise">
+      <p class="title-2">Still have a question?</p>
+      <a class="btn btn-gold btn-lg button-md" href="https://wa.me/918921836971" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.faq-tab');
+  var items=document.querySelectorAll('#faqList > details');
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      t.setAttribute('aria-pressed','true');
+      var topic=t.getAttribute('data-topic');
+      items.forEach(function(d){d.style.display=(topic==='all'||d.getAttribute('data-topic')===topic)?'':'none';});
+    });
+  });
+})();
+</script>
+
+<section id="proof">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <p class="eyebrow caption-3">Proof</p>
+      <h2 class="heading-2">Real creators, already earning worldwide</h2>
+      <p class="body-3 muted">Creators in the US, UK and Australia have been doing this for a while. Here are their actual videos, running as Reviv ads.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b class="heading-3">100,000+</b><span class="body-6 muted">Revivs sold worldwide</span></div>
+      <div class="stat"><b class="heading-3" id="nCreators">22</b><span class="body-6 muted">creators with their own Reviv page</span></div>
+      <div class="stat"><b class="heading-3" id="nClips">140+</b><span class="body-6 muted">creator videos running as ads</span></div>
+      <div class="stat"><b class="heading-3">4</b><span class="body-6 muted">countries, India is the newest</span></div>
     </div>
   </div>
 </section>
 
-<section class="final">
+<section class="reveal">
   <div class="wrap">
-    <div class="card rise">
-      <h2 class="heading-2">Be one of our first creators in India</h2>
-      <p class="body-3 muted">We are starting with a small group. Interested? Just reply to the Instagram message we sent you and we will take it from there.</p>
+    <h2 class="heading-1" id="tagline">Your honest videos, backed by our ad budget, earning you money every time they sell.</h2>
+    <div class="cta">
+      <a class="btn btn-gold btn-lg button-md" href="https://wa.me/918921836971" target="_blank" rel="noopener">Join on WhatsApp</a>
     </div>
   </div>
 </section>
@@ -235,5 +327,5 @@ else{
 })();
 </script>
 {% schema %}
-{"name":"Creator recruit page","settings":[]}
+{"name":"Creator page (copy)","settings":[]}
 {% endschema %}
