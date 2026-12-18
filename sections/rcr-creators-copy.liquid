@@ -11,14 +11,19 @@
 #rcr .video-caption{text-align:center;margin-top:12px}
 #rcr .deal-4{grid-template-columns:repeat(4,1fr)}
 #rcr .steps-4{grid-template-columns:repeat(4,1fr)}
-#rcr .example-box{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;background:linear-gradient(180deg,rgba(212,162,76,.12),rgba(212,162,76,0));border:1px solid var(--line);border-radius:20px;padding:32px}
-#rcr .example-card{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
-#rcr .example-card--earn{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
-#rcr .example-card--earn p.muted{color:var(--gold-ink);opacity:.75}
+#rcr .example-box{background:var(--gold);border-radius:24px;padding:32px}
+#rcr .example-eyebrow{color:rgba(19,18,9,.6);margin-bottom:24px;display:block}
+#rcr .example-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#rcr .example-card{background:#F3E8D3;border-radius:14px;padding:24px;text-align:left}
+#rcr .example-num{color:#17140C}
+#rcr .example-caption{color:rgba(23,20,12,.6);margin-top:8px}
+#rcr .example-card--earn{background:var(--gold-ink)}
+#rcr .example-card--earn .example-num{color:var(--gold)}
+#rcr .example-card--earn .example-caption{color:rgba(255,255,255,.55)}
 #rcr .still-question{margin-top:40px;text-align:center;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:32px;display:flex;flex-direction:column;align-items:center;gap:16px}
 #rcr .faq-tabs{margin-bottom:24px;flex-wrap:wrap}
 @media (max-width:860px){#rcr .deal-4,#rcr .steps-4{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:720px){#rcr .deal-4,#rcr .steps-4,#rcr .example-box{grid-template-columns:1fr}}
+@media (max-width:720px){#rcr .deal-4,#rcr .steps-4,#rcr .example-grid{grid-template-columns:1fr}}
 </style>
 <div id="rcr">
 <div id="rcr-main">
@@ -85,42 +90,23 @@
 
 <section id="example">
   <div class="wrap">
-    <div class="sec-head rise">
-      <p class="eyebrow caption-3">An example</p>
-    </div>
     <div class="example-box rise">
-      <div class="example-card">
-        <p class="title-3 muted">We spend</p>
-        <p class="heading-3">&#8377;40,000</p>
-        <p class="body-6 muted">on ads running your video</p>
-      </div>
-      <div class="example-card">
-        <p class="title-3 muted">Those ads sell</p>
-        <p class="heading-3">&#8377;52,000</p>
-        <p class="body-6 muted">of Reviv, 1.3x what we spent</p>
-      </div>
-      <div class="example-card example-card--earn">
-        <p class="title-3 muted">You earn</p>
-        <p class="heading-3">&#8377;5,200</p>
-        <p class="body-6 muted">10% of that &#8377;52,000</p>
+      <p class="eyebrow caption-3 example-eyebrow">An example</p>
+      <div class="example-grid">
+        <div class="example-card">
+          <p class="heading-3 example-num">&#8377;40,000</p>
+          <p class="body-6 example-caption">We spend on your ad</p>
+        </div>
+        <div class="example-card">
+          <p class="heading-3 example-num">&#8377;52,000</p>
+          <p class="body-6 example-caption">Your ad brings in sales (1.3x, so it qualifies)</p>
+        </div>
+        <div class="example-card example-card--earn">
+          <p class="heading-3 example-num">&#8377;5,200</p>
+          <p class="body-6 example-caption">You earn: 10% of the sales</p>
+        </div>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="creators">
-  <div class="wrap">
-    <div class="sec-head rise">
-      <h2 class="heading-2">Real people, real routines</h2>
-      <p class="body-3 muted">Tap any creator to watch their videos. Many of them got their own page on our store, built around their story.</p>
-    </div>
-    <div class="filters" role="group" aria-label="Filter creators">
-      <button class="chip body-5" aria-pressed="true" data-f="all">All</button>
-      <button class="chip body-5" aria-pressed="false" data-f="face">Face and jaw</button>
-      <button class="chip body-5" aria-pressed="false" data-f="sleep">Sleep and grinding</button>
-      <button class="chip body-5" aria-pressed="false" data-f="pain">TMJ and headaches</button>
-    </div>
-    <div class="grid" id="grid"></div>
   </div>
 </section>
 <section id="faq">
@@ -196,6 +182,22 @@
       <div class="stat"><b class="heading-3" id="nClips">140+</b><span class="body-6 muted">creator videos running as ads</span></div>
       <div class="stat"><b class="heading-3">4</b><span class="body-6 muted">countries, India is the newest</span></div>
     </div>
+  </div>
+</section>
+
+<section id="creators">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <h2 class="heading-2">Real people, real routines</h2>
+      <p class="body-3 muted">Tap any creator to watch their videos. Many of them got their own page on our store, built around their story.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter creators">
+      <button class="chip body-5" aria-pressed="true" data-f="all">All</button>
+      <button class="chip body-5" aria-pressed="false" data-f="face">Face and jaw</button>
+      <button class="chip body-5" aria-pressed="false" data-f="sleep">Sleep and grinding</button>
+      <button class="chip body-5" aria-pressed="false" data-f="pain">TMJ and headaches</button>
+    </div>
+    <div class="grid" id="grid"></div>
   </div>
 </section>
 
