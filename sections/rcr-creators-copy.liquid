@@ -112,23 +112,6 @@
   </div>
 </section>
 
-<section id="creators">
-  <div class="wrap">
-    <div class="sec-head rise">
-      <h2 class="heading-2">Real people, real routines</h2>
-      <p class="body-3 muted">Tap any creator to watch their videos. Many of them got their own page on our store, built around their story.</p>
-    </div>
-    <div class="filters" role="group" aria-label="Filter creators">
-      <button class="chip body-5" aria-pressed="true" data-f="all">All</button>
-      <button class="chip body-5" aria-pressed="false" data-f="face">Face and jaw</button>
-      <button class="chip body-5" aria-pressed="false" data-f="sleep">Sleep and grinding</button>
-      <button class="chip body-5" aria-pressed="false" data-f="pain">TMJ and headaches</button>
-    </div>
-    <div class="grid" id="grid"></div>
-  </div>
-</section>
-
-
 <section id="faq">
   <div class="wrap">
     <div class="sec-head rise">
@@ -257,28 +240,6 @@ const withLoop = CREATORS.filter(c=>c.loop);
     const t=document.createElement('span');t.className='tag caption-5';t.textContent=c.name;b.appendChild(t);
     b.onclick=()=>openPlayer(c);row.appendChild(b);
   });
-});
-
-// grid
-const grid=document.getElementById('grid');
-function renderGrid(f){
-  grid.innerHTML='';
-  CREATORS.filter(c=>f==='all'||CAT[c.slug]===f).forEach(c=>{
-    const el=document.createElement('article');el.className='cc rise in';
-    const b=document.createElement('button');b.className='vid skel';b.setAttribute('aria-label','Watch '+c.clips.length+' videos from '+c.name);
-    const v=vid(c.loop||c.clips[0]);v.addEventListener('loadeddata',()=>b.classList.remove('skel'),{once:true});b.appendChild(v);
-    b.insertAdjacentHTML('beforeend','<span class="count caption-3">'+PLAY+c.clips.length+'</span>');
-    b.onclick=()=>openPlayer(c);
-    const m=document.createElement('div');m.className='meta';
-    m.innerHTML='<p class="title-3"></p><p class="caption-5 muted"></p><p class="body-6 muted" style="margin-top:4px"></p><span class="caption-5 gold" style="display:inline-flex;gap:4px;align-items:center;margin-top:8px">'+STAR+' Has their own store page</span>';
-    m.children[0].textContent=c.name;m.children[1].textContent=c.handle||'Reviv creator';m.children[2].textContent=c.angle||'Grinding, sleep and daily wear';
-    el.append(b,m);grid.appendChild(el);
-  });
-}
-renderGrid('all');
-document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{
-  document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));
-  ch.setAttribute('aria-pressed','true');renderGrid(ch.dataset.f);
 });
 
 // player (reels style, sound on)
