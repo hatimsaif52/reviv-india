@@ -502,7 +502,6 @@
               {%- when 'buy_buttons' -%}
                 {% assign current_variant = product.selected_or_first_available_variant %}
                 {% render 'large-size-alerts', current_variant: current_variant %}
-                {% render 'product-terms', section: section %}
                 {% assign show_preorder = false %}
                 {% if current_variant.metafields.custom.show_preorder == true and current_variant.inventory_quantity <= 0 and current_variant.inventory_policy == 'continue' %}
                   {% assign show_preorder = true %}
@@ -516,6 +515,7 @@
                   show_preorder: show_preorder,
                   preorder_message: current_variant.metafields.custom.preorder_message
                 -%}
+                {% render 'product-terms', section: section %}
               <div id="variant-preorder-notice" style="display: none; margin-top: 15px; color: #b45309; font-weight: bold;"></div>
               {%- when 'rating' -%}
                 {%- if product.metafields.reviews.rating.value != blank -%}

@@ -22,25 +22,37 @@
 {% endif %}
 <script>console.log('{{ lowercase_title }}');</script>
 
-<div class="product-terms-container">
-  <div class="product-terms-checkbox-wrapper">
-    <input
-      type="checkbox"
-      id="ProductTerms-{{ section.id }}"
-      class="product-terms-checkbox"
-      name="terms_accepted"
-      data-terms-required="true"
-    >
-    <label for="ProductTerms-{{ section.id }}" class="product-terms-label">
-      I agree to the
-      <div class="terms-link-button" aria-haspopup="dialog">Product terms and conditions</div>
-      and that all sales are final.
-    </label>
-  </div>
+<div class="product-terms-container product-terms-container--notice">
+  {%- comment -%} India: consent is the Add to Cart click with this notice, not a separate tick. The hidden box is ticked by product-terms-validation.js on that click so the old gates still pass. {%- endcomment -%}
+  <input
+    type="checkbox"
+    id="ProductTerms-{{ section.id }}"
+    class="product-terms-checkbox"
+    name="terms_accepted"
+    data-terms-required="true"
+    data-terms-mode="notice"
+    hidden
+  >
+  <p class="product-terms-notice">
+    By continuing, you agree to the
+    <span class="terms-link-button" role="button" tabindex="0" aria-haspopup="dialog">Product terms and conditions</span>
+    and that all sales are final.
+  </p>
   <div class="product-terms-error hidden" role="alert">
     You must agree to the product terms and conditions before adding to cart.
   </div>
 </div>
+<style>
+  .product-terms-container--notice { margin-top: 0.6rem; }
+  .product-terms-container--notice .product-terms-checkbox { display: none !important; }
+  .product-terms-notice {
+    margin: 0; font-size: clamp(1.15rem, 0.35vw + 1.05rem, 1.3rem); line-height: 1.45;
+    text-align: center; opacity: 0.75; letter-spacing: normal;
+  }
+  .product-terms-notice .terms-link-button {
+    display: inline; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; font-weight: 600;
+  }
+</style>
 
 <!-- Modal markup - initially hidden -->
 <div class="product-terms-modal" id="ProductTermsModal-{{ section.id }}" style="display: none;">
@@ -419,5 +431,4 @@
 </div>
 
 <script src="{{ 'product-terms-modal.js' | asset_url }}" defer="defer"></script>
-{%- render 'AT-terms-sheet' -%}
 <script src="{{ 'product-terms-validation.js' | asset_url }}" defer="defer"></script>

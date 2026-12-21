@@ -512,9 +512,6 @@
               {%- when 'buy_buttons' -%}
                 {% assign current_variant = product.selected_or_first_available_variant %}
                 {% render 'large-size-alerts', current_variant: current_variant %}
-                {% unless template contains "100-club" or template contains "merch-template-2" or template contains "merch-template-1" or template contains "membership-template" or template contains "rs1-product" %}
-                  {% render 'product-terms', section: section %}
-                {% endunless %}
                 {% if template contains "membership-template" %}
                   {% render 'membership-terms', section: section %}
                 {% elsif template contains "rs1-product" %}
@@ -533,6 +530,9 @@
                   show_preorder: show_preorder,
                   preorder_message: current_variant.metafields.custom.preorder_message
                 -%}
+                {% unless template contains "100-club" or template contains "merch-template-2" or template contains "merch-template-1" or template contains "membership-template" or template contains "rs1-product" %}
+                  {% render 'product-terms', section: section %}
+                {% endunless %}
               {%- when 'rating' -%}
                 {%- if product.metafields.reviews.rating.value != blank -%}
                   <div class="rating-wrapper">

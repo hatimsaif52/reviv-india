@@ -32,6 +32,14 @@ window.addEventListener(
     const termsCheckbox = document.querySelector(".product-terms-checkbox");
     if (!termsCheckbox || termsCheckbox.checked) return;
 
+    // Notice mode (India): the line under the button says that adding to cart
+    // means agreeing, so this click is the consent. Tick and let it through.
+    if (termsCheckbox.dataset.termsMode === "notice") {
+      termsCheckbox.checked = true;
+      termsCheckbox.dispatchEvent(new Event("change", { bubbles: true }));
+      return;
+    }
+
     e.preventDefault();
     e.stopImmediatePropagation();
 
