@@ -1,0 +1,390 @@
+{% comment %}
+  Reusable dark theme tokens and third-party adapters for SF PDP components.
+  Render after sf-pdp-styles and add class="sf-pdp-theme--dark" to #reviv-pdp.
+  Pages without that class retain the light defaults from sf-pdp-styles.
+{% endcomment %}
+<style>
+    #reviv-pdp.sf-pdp-theme--dark {
+        --pd-page-bg: #171515;
+        --pd-surface: #242021;
+        --pd-surface-raised: #302a27;
+        --pd-media-bg: #fff;
+        --pd-text: #fffaf1;
+        --pd-text-muted: rgba(255, 250, 241, 0.7);
+        --pd-border: rgba(255, 250, 241, 0.18);
+        --pd-accent: #e0b580;
+        --pd-accent-strong: #cfa36c;
+        --pd-action: #fcb23e;
+        --pd-action-hover: #e59d2f;
+        --pd-action-text: #171515;
+        --pd-on-text: #171515;
+        --pd-selected-bg: rgba(224, 181, 128, 0.14);
+        --pd-selected-border: #e0b580;
+        --pd-selected-text: #fffaf1;
+        --pd-brand-bg: #e5c085;
+    }
+
+    #reviv-pdp.sf-pdp-theme--dark .pd-gallery-main {
+        border-color: color-mix(in srgb, var(--pd-accent) 65%, transparent);
+        box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.32);
+    }
+
+    #reviv-pdp.sf-pdp-theme--dark .pd-thumb-arrow {
+        background: var(--pd-accent);
+        color: var(--pd-action-text);
+    }
+
+    #reviv-pdp.sf-pdp-theme--dark .pd-thumb.is-active {
+        border-color: var(--pd-selected-border);
+    }
+
+    #reviv-pdp.sf-pdp-theme--dark .pd-color-card {
+        display: flex;
+        flex-direction: column;
+    }
+
+    #reviv-pdp.sf-pdp-theme--dark .pd-color-card img {
+        width: 100%;
+        height: 8.5rem;
+        aspect-ratio: auto;
+        object-fit: cover;
+        object-position: center;
+        background: var(--pd-surface);
+    }
+
+    #reviv-pdp.sf-pdp-theme--dark .pd-color-card.is-active .pd-color-card-label {
+        background: var(--pd-accent);
+        color: var(--pd-action-text);
+    }
+
+    #reviv-pdp.sf-pdp-theme--dark .pd-tick {
+        background: var(--pd-accent);
+        color: var(--pd-action-text);
+    }
+
+    #reviv-pdp.sf-pdp-theme--dark .pd-trust-icon-circle {
+        border-color: var(--pd-accent);
+        color: var(--pd-accent);
+    }
+
+    /* Match the main Reviv storefront footer: brand gold with dark ink. */
+    #reviv-pdp.sf-pdp-theme--dark .pd-footer {
+        background: var(--pd-brand-bg);
+        color: var(--reviv-dark);
+    }
+
+    #reviv-pdp.sf-pdp-theme--dark .pd-footer-brand img {
+        filter: brightness(0);
+    }
+
+    #reviv-pdp.sf-pdp-theme--dark .pd-footer-brand p,
+    #reviv-pdp.sf-pdp-theme--dark .pd-footer-col a {
+        color: rgba(36, 32, 33, 0.78);
+    }
+
+    #reviv-pdp.sf-pdp-theme--dark .pd-footer-heading,
+    #reviv-pdp.sf-pdp-theme--dark .pd-footer-col a:hover,
+    #reviv-pdp.sf-pdp-theme--dark .pd-footer-legal a:hover {
+        color: var(--reviv-dark);
+    }
+
+    #reviv-pdp.sf-pdp-theme--dark .pd-footer-social a {
+        border-color: rgba(36, 32, 33, 0.3);
+        color: var(--reviv-dark);
+    }
+
+    #reviv-pdp.sf-pdp-theme--dark .pd-footer-social a:hover {
+        background: var(--reviv-dark);
+        border-color: var(--reviv-dark);
+        color: var(--reviv-paper);
+    }
+
+    #reviv-pdp.sf-pdp-theme--dark .pd-footer-bottom {
+        border-color: rgba(36, 32, 33, 0.18);
+    }
+
+    #reviv-pdp.sf-pdp-theme--dark .pd-footer-bottom p,
+    #reviv-pdp.sf-pdp-theme--dark .pd-footer-legal a {
+        color: rgba(36, 32, 33, 0.65);
+    }
+
+    #reviv-pdp.sf-pdp-theme--dark .pd-size-modal {
+        --pd-page-bg: #eef1ec;
+        --pd-surface: #fff;
+        --pd-text: #242021;
+        --pd-text-muted: rgba(35, 32, 33, 0.72);
+        --pd-border: rgba(35, 32, 33, 0.14);
+        --pd-on-text: #fff;
+        color: var(--pd-text);
+    }
+
+    /* Judge.me injects its own backgrounds, inline variables, and reply colors. */
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell .jdgm-review-widget,
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell .jm-review-widget,
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell .jm-content,
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell .jm-box.jm-review-item {
+        --jm-review-widget-text-color: var(--pd-text) !important;
+        --jm-review-widget-lighter-text-color: var(--pd-text-muted) !important;
+        --jm-review-widget-button-color: var(--pd-action) !important;
+        --jm-review-widget-button-text-color: var(--pd-action-text) !important;
+        --jm-review-widget-form-button-color: var(--pd-action) !important;
+        --jm-review-widget-star-and-histogram-color: var(--pd-accent) !important;
+        --jm-widget-primary-color: var(--pd-accent) !important;
+        color: var(--pd-text) !important;
+    }
+
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell .jm-pagination-controls__button {
+        width: 2.75rem !important;
+        min-width: 2.75rem !important;
+        max-width: 2.75rem !important;
+        height: 2.75rem !important;
+        min-height: 2.75rem !important;
+        padding: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border: 1.5px solid var(--pd-brand-bg) !important;
+        border-radius: 50% !important;
+        background: var(--pd-brand-bg) !important;
+        color: var(--reviv-dark) !important;
+    }
+
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell .jm-pagination-controls__button .jm-text,
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell .jm-pagination-controls__button svg {
+        color: var(--reviv-dark) !important;
+    }
+
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell .jm-pagination-controls__button svg path {
+        stroke: currentColor !important;
+    }
+
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell .jm-pagination-controls__button:hover:not(:disabled) {
+        background: #d7ad6a !important;
+        border-color: #d7ad6a !important;
+    }
+
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell .jm-pagination-controls__button:disabled,
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell .jm-pagination-controls__button.jm-button--disabled {
+        opacity: 0.45 !important;
+    }
+
+    @media (max-width: 30rem) {
+        #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell .jm-pagination-controls > .jm-cluster {
+            --cluster-space: 0.15rem !important;
+            --cluster-wrap: nowrap !important;
+        }
+    }
+
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell .jm-box.jm-review-item,
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell .jdgm-rev.jdgm-rev {
+        padding: clamp(1.4rem, 2.5vw, 2rem) !important;
+        background: var(--pd-surface) !important;
+        border: 1px solid var(--pd-border) !important;
+        border-radius: 1rem !important;
+        color: var(--pd-text) !important;
+        margin-bottom: 1rem !important;
+    }
+
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell .jm-button--secondary:not(.jm-pagination-controls__button),
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell .jdgm-ask-question-btn,
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell .jdgm-paginate__load-more,
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell .jm-sort-filter__select,
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell [class*="filter__toggle"],
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell input,
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell textarea,
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell select {
+        background: var(--pd-surface) !important;
+        border-color: color-mix(in srgb, var(--pd-text) 50%, transparent) !important;
+        color: var(--pd-text) !important;
+    }
+
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell .jdgm-reply,
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell .jdgm-reply-item,
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell .jdgm-rev__reply {
+        background: var(--pd-surface-raised) !important;
+        border: 1px solid var(--pd-border) !important;
+        border-radius: 0.8rem !important;
+        color: var(--pd-text) !important;
+        padding: 1.25rem !important;
+    }
+
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell .jdgm-reply *,
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell .jdgm-reply-item *,
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell .jdgm-rev__reply * {
+        color: var(--pd-text) !important;
+    }
+
+    /* Reviews / Questions tabs need an explicit selected state in dark mode. */
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell .jdgm-tab {
+        color: var(--pd-text-muted) !important;
+        border-bottom: 3px solid transparent !important;
+    }
+
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell .jdgm-tab.jdgm-tab--active,
+    #reviv-pdp.sf-pdp-theme--dark .pd-judgeme-shell .jdgm-tab[aria-selected="true"] {
+        color: var(--pd-brand-bg) !important;
+        border-bottom-color: var(--pd-brand-bg) !important;
+        font-weight: 900 !important;
+    }
+
+    /* Judge.me teleports both form systems beneath <body>, outside #reviv-pdp. */
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal,
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-modal.jdgm-widget-revamp {
+        --jm-review-widget-form-background-color: #242021 !important;
+        --jm-review-widget-form-text-color: #fffaf1 !important;
+        --jm-review-widget-form-button-color: #e5c085 !important;
+        --jm-review-widget-form-button-text-color: #242021 !important;
+        --jm-review-widget-lighter-text-color: rgba(255, 250, 241, 0.7) !important;
+        color: #fffaf1 !important;
+        font-family: var(--font-heading) !important;
+    }
+
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__overlay,
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-modal__container {
+        background: rgba(10, 9, 9, 0.82) !important;
+        backdrop-filter: blur(4px);
+    }
+
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__container {
+        background: transparent !important;
+        border: 0 !important;
+    }
+
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__content,
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__section,
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__page,
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-modal-block {
+        background: #242021 !important;
+        color: #fffaf1 !important;
+    }
+
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__content,
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-modal-block {
+        position: relative !important;
+        z-index: 1 !important;
+        box-sizing: border-box !important;
+        border: 1px solid rgba(229, 192, 133, 0.5) !important;
+        border-radius: 1.25rem !important;
+        box-shadow: 0 1.5rem 5rem rgba(0, 0, 0, 0.5) !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+    }
+
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__title,
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__intro,
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__product-title,
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__field-label,
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__field-help,
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__gdpr-statement,
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__checkbox-text,
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__text,
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-modal-block .jm-text,
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-modal-block .jdgm-field__label,
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-modal-block .jdgm-field__help-text {
+        color: #fffaf1 !important;
+        font-family: var(--font-heading) !important;
+    }
+
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__gdpr-statement,
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__field-help,
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-modal-block .jdgm-field__help-text,
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-modal-block .jdgm-ask-question-form__terms-text {
+        color: rgba(255, 250, 241, 0.7) !important;
+    }
+
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal a,
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-modal-block a {
+        color: #e5c085 !important;
+    }
+
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__field-input,
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-modal-block .jdgm-field__input {
+        background: #302a27 !important;
+        border: 1px solid rgba(255, 250, 241, 0.28) !important;
+        border-radius: 0.75rem !important;
+        color: #fffaf1 !important;
+        caret-color: #e5c085 !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        font-family: var(--font-heading) !important;
+    }
+
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__field-input::placeholder,
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-modal-block .jdgm-field__input::placeholder {
+        color: rgba(255, 250, 241, 0.52) !important;
+        opacity: 1 !important;
+    }
+
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__field-input:focus,
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-modal-block .jdgm-field__input:focus {
+        border-color: #e5c085 !important;
+        box-shadow: 0 0 0 2px rgba(229, 192, 133, 0.25) !important;
+        outline: none !important;
+    }
+
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__nav-btn-next,
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__nav-btn-close,
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-modal-block .jm-button--primary {
+        background: #e5c085 !important;
+        border: 1.5px solid #e5c085 !important;
+        border-radius: 999px !important;
+        color: #242021 !important;
+        font-family: var(--font-heading) !important;
+        font-weight: 900 !important;
+        min-height: 2.9rem !important;
+        padding: 0.7rem 1.6rem !important;
+    }
+
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__nav-btn-back {
+        color: #e5c085 !important;
+        font-family: var(--font-heading) !important;
+        font-weight: 800 !important;
+    }
+
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__close-btn,
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-modal-block__close-button {
+        background: #e5c085 !important;
+        border: 0 !important;
+        border-radius: 50% !important;
+        color: #242021 !important;
+        width: 2.75rem !important;
+        height: 2.75rem !important;
+        display: grid !important;
+        place-items: center !important;
+    }
+
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__close-btn svg path {
+        stroke: #242021 !important;
+    }
+
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__stars .jdgm-star {
+        color: #e5c085 !important;
+    }
+
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__product-image img {
+        background: #fff !important;
+        border: 1px solid rgba(229, 192, 133, 0.45) !important;
+        border-radius: 1rem !important;
+    }
+
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__media-upload,
+    body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__checkbox-custom {
+        background: #302a27 !important;
+        border-color: rgba(255, 250, 241, 0.28) !important;
+        color: #fffaf1 !important;
+    }
+
+    @media (max-width: 40rem) {
+        body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-write-review-modal__content,
+        body:has(#reviv-pdp.sf-pdp-theme--dark) .jdgm-modal-block {
+            width: calc(100vw - 1.5rem) !important;
+            min-width: 0 !important;
+            max-width: calc(100vw - 1.5rem) !important;
+            height: calc(100dvh - 1.5rem) !important;
+            min-height: 0 !important;
+            max-height: calc(100dvh - 1.5rem) !important;
+            border-radius: 1rem !important;
+        }
+    }
+</style>

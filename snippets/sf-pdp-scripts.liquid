@@ -1,0 +1,299 @@
+{% comment %}
+  Shared SF header, cart badge, AJAX cart, and loading behavior.
+  Render near the end of #reviv-pdp, before product-specific scripts.
+{% endcomment %}
+<script>
+    window.pdCartFeedback = (function () {
+        function setLoading(control, loading) {
+            if (!control) return;
+            control.classList.toggle("is-cart-loading", loading);
+            if (loading) {
+                control.setAttribute("aria-busy", "true");
+                control.setAttribute("aria-disabled", "true");
+            } else {
+                control.removeAttribute("aria-busy");
+                control.removeAttribute("aria-disabled");
+            }
+            if (control.tagName === "BUTTON") control.disabled = loading;
+        }
+
+        function cartVisible() {
+            var cart = document.querySelector(".xboost-slide-cart-width");
+            if (!cart) return false;
+            var rect = cart.getBoundingClientRect();
+            return rect.width > 50 && rect.left < window.innerWidth && rect.right > 0;
+        }
+
+        function waitForCart(control, timeout, onVisible, onTimeout) {
+            var started = Date.now();
+            function check() {
+                if (cartVisible()) {
+                    setLoading(control, false);
+                    if (onVisible) onVisible();
+                    return;
+                }
+                if (Date.now() - started >= timeout) {
+                    setLoading(control, false);
+                    if (onTimeout) onTimeout();
+                    return;
+                }
+                window.setTimeout(check, 80);
+            }
+            check();
+        }
+
+        return { setLoading: setLoading, cartVisible: cartVisible, waitForCart: waitForCart };
+    })();
+
+    /* An unticked product-terms box opens this consent dialog (a bottom
+       drawer on mobile) instead of an inline error; the tick stays required.
+       It sits below the full terms modal (z-index 1001) so "Product terms"
+       opens over it. */
+    window.pdTermsConsent = (function () {
+        var root, check, go, onAgree, lastFocus;
+
+        function termsModalOpen() {
+            return Array.prototype.some.call(document.querySelectorAll(".product-terms-modal"), function (modal) {
+                return modal.style.display === "flex";
+            });
+        }
+
+        function setAgreed(agreed) {
+            check.checked = agreed;
+            go.disabled = !agreed;
+        }
+
+        function close() {
+            root.classList.remove("is-open");
+            document.body.style.overflow = "";
+            if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+        }
+
+        function build() {
+            root = document.createElement("div");
+            root.className = "pd-consent";
+            root.setAttribute("role", "dialog");
+            root.setAttribute("aria-modal", "true");
+            root.setAttribute("aria-labelledby", "pd-consent-title");
+            root.innerHTML =
+                '<div class="pd-consent__backdrop" data-close></div>' +
+                '<div class="pd-consent__panel">' +
+                '<p class="pd-consent__title" id="pd-consent-title">One last step</p>' +
+                '<label class="pd-consent__tick"><input type="checkbox" class="pd-consent__check" />' +
+                '<span>I agree to the <button type="button" class="pd-consent__terms">Product terms and conditions</button> and that all sales are final.</span></label>' +
+                '<button type="button" class="pd-primary-btn pd-consent__go" disabled>Add to cart</button>' +
+                '<button type="button" class="pd-consent__cancel" data-close>Not now</button>' +
+                "</div>";
+            (document.getElementById("reviv-pdp") || document.body).appendChild(root);
+            check = root.querySelector(".pd-consent__check");
+            go = root.querySelector(".pd-consent__go");
+
+            check.addEventListener("change", function () {
+                go.disabled = !check.checked;
+            });
+            root.querySelector(".pd-consent__terms").addEventListener("click", function () {
+                var link = document.querySelector(".product-terms-container .terms-link-button");
+                if (!link) return;
+                link.click();
+                var modalClose = document.querySelector('.product-terms-modal[style*="flex"] .product-terms-modal__close');
+                if (modalClose) modalClose.focus();
+            });
+            go.addEventListener("click", function () {
+                var done = onAgree;
+                onAgree = null;
+                close();
+                if (done) done();
+            });
+            root.addEventListener("click", function (event) {
+                if (event.target.hasAttribute("data-close")) close();
+            });
+            root.addEventListener("keydown", function (event) {
+                if (termsModalOpen()) return;
+                if (event.key === "Escape") {
+                    close();
+                    return;
+                }
+                if (event.key !== "Tab") return;
+                var items = root.querySelectorAll("input, button:not([disabled])");
+                var first = items[0];
+                var last = items[items.length - 1];
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            });
+            /* Accept/Refuse in the full terms modal answer the dialog too. */
+            document.addEventListener("click", function (event) {
+                if (!root.classList.contains("is-open")) return;
+                if (event.target.closest("#product-terms-modal__accept")) setAgreed(true);
+                else if (event.target.closest("#product-terms-modal__refuse")) setAgreed(false);
+                else if (!event.target.closest("#product-terms-modal__close")) return;
+                (go.disabled ? check : go).focus();
+            });
+        }
+
+        return function open(terms, done) {
+            if (!root) build();
+            lastFocus = document.activeElement;
+            onAgree = function () {
+                terms.checked = true;
+                terms.dispatchEvent(new Event("change", { bubbles: true }));
+                if (done) done();
+            };
+            setAgreed(false);
+            root.classList.add("is-open");
+            document.body.style.overflow = "hidden";
+            check.focus();
+        };
+    })();
+
+    (function () {
+        var controlGroups = document.querySelectorAll("#reviv-pdp .pd-header-controls");
+        function closeMenus() {
+            controlGroups.forEach(function (box) {
+                box.classList.remove("is-open");
+                var btn = box.querySelector(".pd-menu-btn");
+                if (btn) btn.setAttribute("aria-expanded", "false");
+            });
+        }
+        controlGroups.forEach(function (box) {
+            var btn = box.querySelector(".pd-menu-btn");
+            if (!btn) return;
+            btn.addEventListener("click", function (event) {
+                event.stopPropagation();
+                var willOpen = !box.classList.contains("is-open");
+                closeMenus();
+                box.classList.toggle("is-open", willOpen);
+                btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+            });
+            box.querySelectorAll(".pd-menu-dropdown a, .pd-menu-dropdown button").forEach(function (control) {
+                control.addEventListener("click", closeMenus);
+            });
+        });
+        document.addEventListener("click", function (event) {
+            if (!event.target.closest("#reviv-pdp .pd-header-controls")) closeMenus();
+        });
+
+        var header = document.getElementById("pd-header");
+        var floatNav = document.getElementById("pd-float-nav");
+        if (!header || !floatNav) return;
+        var lastY = window.pageYOffset || 0;
+        function updateFloatNav() {
+            var y = window.pageYOffset || 0;
+            var pastHeader = y > header.offsetTop + header.offsetHeight + 24;
+            var show = pastHeader && (y < lastY || (y === lastY && floatNav.classList.contains("is-visible")));
+            floatNav.classList.toggle("is-visible", show);
+            floatNav.setAttribute("aria-hidden", show ? "false" : "true");
+            if (!show) closeMenus();
+            lastY = y;
+        }
+        updateFloatNav();
+        window.addEventListener("scroll", updateFloatNav, { passive: true });
+        window.addEventListener("resize", updateFloatNav);
+    })();
+
+    (function () {
+        var busy = false;
+        function getBuyUrl(control) { return control.getAttribute("data-href") || control.href || ""; }
+        function getVariant(control) {
+            try { return new URL(getBuyUrl(control), window.location.origin).searchParams.get("variant"); }
+            catch (error) { return null; }
+        }
+        function canUseAjaxCart() {
+            return window.fetch && /^https?:$/.test(window.location.protocol);
+        }
+        function openCart() {
+            document.dispatchEvent(new CustomEvent("xboost-need-refresh-and-open-cart", { bubbles: true }));
+        }
+        function setCartCount(count) {
+            document.querySelectorAll(".pd-cart-count").forEach(function (badge) {
+                badge.textContent = count > 99 ? "99+" : String(count);
+                badge.setAttribute("data-count", String(count));
+            });
+        }
+        function updateCartCount() {
+            if (!canUseAjaxCart()) return;
+            fetch("/cart.js", { headers: { Accept: "application/json" } })
+                .then(function (response) { return response.json(); })
+                .then(function (cart) { setCartCount((cart && cart.item_count) || 0); })
+                .catch(function () {});
+        }
+        function notifyCartUpdated() {
+            ["cart:refresh", "cart:updated", "cart:change"].forEach(function (name) {
+                try { document.dispatchEvent(new CustomEvent(name, { bubbles: true })); }
+                catch (error) {}
+            });
+            updateCartCount();
+        }
+
+        updateCartCount();
+        if (window.MutationObserver && document.body) {
+            var cartWasOpen = false;
+            new MutationObserver(function () {
+                var open = document.body.classList.contains("xbc-body-overlay");
+                if (cartWasOpen && !open) updateCartCount();
+                cartWasOpen = open;
+            }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+        }
+
+        document.addEventListener("click", function (event) {
+            var control = event.target.closest("#pd-buy-btn, .pd-buy-link");
+            if (!control || !getBuyUrl(control)) return;
+            event.preventDefault();
+            if (busy) return;
+            /* Sections that render the product-terms snippet require the
+               checkbox before anything reaches the cart, matching the
+               product-page flow. Sections without it are unaffected. */
+            var terms = document.querySelector(".product-terms-checkbox");
+            /* India: terms are a line under the button, so clicking counts as agreeing */
+            if (terms && terms.dataset.termsMode === "notice") terms.checked = true;
+            if (terms && !terms.checked) {
+                pdTermsConsent(terms, function () {
+                    control.click();
+                });
+                return;
+            }
+            pdCartFeedback.setLoading(control, true);
+            var variant = getVariant(control);
+            if (!variant || !canUseAjaxCart()) {
+                pdCartFeedback.setLoading(control, false);
+                return;
+            }
+            busy = true;
+            var doFetch = window.xbcFetch || window.fetch;
+            var formData = new FormData();
+            formData.append("id", variant);
+            formData.append("quantity", "1");
+            doFetch("/cart/add.js?xboost_slidecart=true", { method: "POST", body: formData })
+                .then(function (response) {
+                    if (!response.ok) throw new Error("add failed");
+                    return response.json();
+                })
+                .then(function () {
+                    notifyCartUpdated();
+                    /* India: AT-cart opens itself on /cart/add */
+                    pdCartFeedback.waitForCart(control, 4000, function () {
+                        busy = false;
+                    }, function () {
+                        busy = false;
+                    });
+                })
+                .catch(function () {
+                    busy = false;
+                    pdCartFeedback.setLoading(control, false);
+                });
+        });
+
+        document.addEventListener("click", function (event) {
+            var control = event.target.closest("#reviv-pdp .pd-cart-btn, #reviv-pdp a[href$='/cart']");
+            if (!control) return;
+            event.preventDefault();
+            pdCartFeedback.setLoading(control, true);
+            openCart();
+            pdCartFeedback.waitForCart(control, 2500);
+        });
+    })();
+</script>

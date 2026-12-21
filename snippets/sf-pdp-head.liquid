@@ -1,0 +1,29 @@
+{% comment %}
+  Shared metadata for standalone SF product pages.
+  Required: page_title, description, og_image, canonical_url
+  Optional: og_description (falls back to description)
+{% endcomment %}
+<title>{{ page_title | escape }}</title>
+<link
+    rel="icon"
+    type="image/png"
+    href="{{ 'AT-r3us-favicon.svg' | asset_url }}"
+/>
+<meta name="description" content="{{ description | escape }}" />
+<meta property="og:title" content="{{ page_title | escape }}" />
+<meta
+    property="og:description"
+    content="{{ og_description | default: description | escape }}"
+/>
+<meta property="og:image" content="{{ og_image | escape }}" />
+<meta property="og:url" content="{{ canonical_url | escape }}" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Reviv" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap"
+    rel="stylesheet"
+/>

@@ -1,0 +1,173 @@
+{% comment %}
+  Shared SF sale bar, primary header, and floating navigation.
+  Required: shop_url (current product/variant URL)
+  Optional: active_pdp ('r1' | 'r2' | 'r3') — highlights the current product in the menu
+{% endcomment %}
+{%- liquid
+    # first image of each SF page's hero carousel
+    assign pd_menu_r1_img = 'AT-r3us-r1-yellow.webp' | asset_url
+    assign pd_menu_r2_img = 'AT-r3us-reviv-r2-pdp-yellow-mouthguard-product-box.webp' | asset_url
+    assign pd_menu_r3_img = 'AT-r3us-ig_019a45d28ae9ca180169f16021ea8c8191aaeb3ae373c7b.webp' | asset_url
+-%}
+{%- capture pd_menu_items -%}
+    <p class="pd-menu-eyebrow">Shop Products</p>
+    <a
+        role="menuitem"
+        class="pd-menu-product{% if active_pdp == 'r2' %} is-current{% endif %}"
+        href="/products/reviv-two"
+        {% if active_pdp == 'r2' %}aria-current="page"{% endif %}
+    >
+        <img src="{{ pd_menu_r2_img }}" alt="" width="48" height="48" loading="lazy" />
+        <span>R2 (Reviv Two)</span>
+    </a>
+    <a
+        role="menuitem"
+        class="pd-menu-product{% if active_pdp == 'r3' %} is-current{% endif %}"
+        href="/pages/r3-light"
+        {% if active_pdp == 'r3' %}aria-current="page"{% endif %}
+    >
+        <img src="{{ pd_menu_r3_img }}" alt="" width="48" height="48" loading="lazy" />
+        <span>R3 (Reviv Three)</span>
+    </a>
+    <a
+        role="menuitem"
+        class="pd-menu-account"
+        href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}"
+    >
+        Manage Your Account
+    </a>
+    <div class="pd-menu-links">
+        <a role="menuitem" href="/a/order-tracking">Order Tracking</a>
+    </div>
+{%- endcapture -%}
+{%- capture pd_menu_btn -%}
+    <button
+        class="pd-icon-btn pd-menu-btn"
+        type="button"
+        aria-haspopup="true"
+        aria-expanded="false"
+        aria-label="Menu"
+    >
+        <svg
+            viewBox="0 0 24 24"
+            width="19"
+            height="19"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            aria-hidden="true"
+        >
+            <line x1="4.5" y1="9" x2="19.5" y2="9" />
+            <line x1="4.5" y1="15" x2="19.5" y2="15" />
+        </svg>
+    </button>
+{%- endcapture -%}
+<div class="pd-sale-bar">
+        <span aria-hidden="true">📦</span>
+        {% if active_pdp == 'r1' or active_pdp == 're1' %}
+            Free shipping + Community Support Available
+        {% else %}
+            Free shipping + 1-year warranty
+            <span aria-hidden="true">🛡️</span>
+        {% endif %}
+    </div>
+
+    <header class="pd-header" id="pd-header">
+        <a class="pd-logo-badge" href="#reviv-pdp" aria-label="Reviv">
+            <img
+                class="pd-logo"
+                src="{{ 'AT-r3us-reviv-logo.svg' | asset_url }}"
+                alt="Reviv"
+                loading="eager"
+            />
+        </a>
+        <div class="pd-header-controls">
+            <button
+                class="pd-shop-btn pd-buy-link"
+                type="button"
+                data-href="{{ shop_url }}"
+            >
+                Shop Now
+            </button>
+            <button
+                class="pd-icon-btn pd-cart-btn"
+                type="button"
+                aria-label="Cart"
+            >
+                <svg
+                    viewBox="0 0 24 24"
+                    width="19"
+                    height="19"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="M5.5 8.5h13l-1.05 11a1.6 1.6 0 0 1-1.6 1.45H8.15a1.6 1.6 0 0 1-1.6-1.45l-1.05-11Z"
+                    />
+                    <path d="M8.8 8.2V7a3.2 3.2 0 0 1 6.4 0v1.2" />
+                </svg>
+                <span class="pd-cart-count" data-count="0" aria-hidden="true"
+                    >0</span
+                >
+            </button>
+            {{ pd_menu_btn }}
+            <div class="pd-menu-dropdown" role="menu">
+                {{ pd_menu_items }}
+            </div>
+        </div>
+    </header>
+
+    <!-- floating standalone nav (shows on scroll up, past the header) -->
+    <div class="pd-float-nav" id="pd-float-nav" aria-hidden="true">
+        <a class="pd-logo-badge" href="#reviv-pdp" aria-label="Reviv">
+            <img
+                class="pd-logo"
+                src="{{ 'AT-r3us-reviv-logo.svg' | asset_url }}"
+                alt="Reviv"
+                loading="lazy"
+            />
+        </a>
+        <div class="pd-header-controls">
+            <button
+                class="pd-shop-btn pd-buy-link"
+                type="button"
+                data-href="{{ shop_url }}"
+            >
+                Shop Now
+            </button>
+            <button
+                class="pd-icon-btn pd-cart-btn"
+                type="button"
+                aria-label="Cart"
+            >
+                <svg
+                    viewBox="0 0 24 24"
+                    width="19"
+                    height="19"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="M5.5 8.5h13l-1.05 11a1.6 1.6 0 0 1-1.6 1.45H8.15a1.6 1.6 0 0 1-1.6-1.45l-1.05-11Z"
+                    />
+                    <path d="M8.8 8.2V7a3.2 3.2 0 0 1 6.4 0v1.2" />
+                </svg>
+                <span class="pd-cart-count" data-count="0" aria-hidden="true"
+                    >0</span
+                >
+            </button>
+            {{ pd_menu_btn }}
+            <div class="pd-menu-dropdown" role="menu">
+                {{ pd_menu_items }}
+            </div>
+        </div>
+    </div>

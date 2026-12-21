@@ -1,0 +1,12 @@
+{%- comment -%}
+  Renders a variant's Shopify Markets price in the visitor's currency.
+
+  Required:
+  - product_handle
+  - variant_id
+{%- endcomment -%}
+{%- assign localized_product = all_products[product_handle] -%}
+{%- assign localized_variant = localized_product.variants | where: 'id', variant_id | first -%}
+{%- if localized_variant -%}
+  {{- localized_variant.price | money_with_currency -}}
+{%- endif -%}
