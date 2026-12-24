@@ -6,6 +6,12 @@
         if v.option3 == '0' and v.option1 == 'Medium/Yellow' and v.option2 contains 'Only'
             assign at_r3_my_only = v
         endif
+        if v.option3 == '1' and v.option1 == 'Medium/Yellow' and v.option2 contains 'Only'
+            assign at_r3_ret1 = v
+        endif
+        if v.option3 == '2' and v.option1 == 'Medium/Yellow' and v.option2 contains 'Only'
+            assign at_r3_ret2 = v
+        endif
         if v.option3 == '0' and v.option1 == 'Medium/Yellow' and v.option2 contains 'Support'
             assign at_r3_my_sup = v
         endif
@@ -188,6 +194,47 @@
 
             <div class="pd-field">
                 <div class="pd-field-label">
+                    <span>Select Color:</span>
+                    <span class="pd-field-value" id="pd-color-value"
+                        >Yellow</span
+                    >
+                </div>
+                <div class="pd-color-cards" id="pd-color-group">
+                    <button
+                        class="pd-color-card is-active"
+                        type="button"
+                        data-color="yellow"
+                        data-label="Yellow"
+                        data-img="{{ 'AT-r3us-ig_019a45d28ae9ca180169f16021ea8c8191aaeb3ae373c7b.webp' | asset_url }}"
+                    >
+                        <img
+                            src="{{ 'AT-r3us-ig_019a45d28ae9ca180169f16021ea8c8191aaeb3ae373c7b.webp' | asset_url }}"
+                            alt="Reviv R3 in yellow"
+                            loading="lazy"
+                        />
+                        <span class="pd-color-card-label">Yellow</span>
+                    </button>
+                    <button
+                        class="pd-color-card"
+                        type="button"
+                        data-color="clear"
+                        data-label="Clear"
+                        data-img="{{ 'AT-r3us-r3-box-clear.webp' | asset_url }}"
+                    >
+                        <img
+                            src="{{ 'AT-r3us-r3-box-clear.webp' | asset_url }}"
+                            alt="Reviv R3 in clear"
+                            loading="lazy"
+                        />
+                        <span class="pd-color-card-label">Clear</span>
+                    </button>
+                </div>
+            </div>
+
+            <hr class="pd-divider" />
+
+            <div class="pd-field">
+                <div class="pd-field-label">
                     <span>Select Size:</span>
                     <span class="pd-field-value" id="pd-size-value">Medium</span>
                     <button
@@ -222,47 +269,6 @@
                         data-label="XL"
                     >
                         XL
-                    </button>
-                </div>
-            </div>
-
-            <hr class="pd-divider" />
-
-            <div class="pd-field">
-                <div class="pd-field-label">
-                    <span>Select Color:</span>
-                    <span class="pd-field-value" id="pd-color-value"
-                        >Yellow</span
-                    >
-                </div>
-                <div class="pd-color-cards" id="pd-color-group">
-                    <button
-                        class="pd-color-card is-active"
-                        type="button"
-                        data-color="yellow"
-                        data-label="Yellow"
-                        data-img="{{ 'AT-r3us-ig_019a45d28ae9ca180169f16021ea8c8191aaeb3ae373c7b.webp' | asset_url }}"
-                    >
-                        <img
-                            src="{{ 'AT-r3us-ig_019a45d28ae9ca180169f16021ea8c8191aaeb3ae373c7b.webp' | asset_url }}"
-                            alt="Reviv R3 in yellow"
-                            loading="lazy"
-                        />
-                        <span class="pd-color-card-label">Yellow</span>
-                    </button>
-                    <button
-                        class="pd-color-card"
-                        type="button"
-                        data-color="clear"
-                        data-label="Clear"
-                        data-img="{{ 'AT-r3us-r3-box-clear.webp' | asset_url }}"
-                    >
-                        <img
-                            src="{{ 'AT-r3us-r3-box-clear.webp' | asset_url }}"
-                            alt="Reviv R3 in clear"
-                            loading="lazy"
-                        />
-                        <span class="pd-color-card-label">Clear</span>
                     </button>
                 </div>
             </div>
@@ -328,6 +334,29 @@
                     </button>
                 </div>
             </div>
+
+            {%- if at_r3_ret1 and at_r3_ret2 -%}
+            <hr class="pd-divider" />
+
+            <div class="pd-field">
+                <div class="pd-field-label">
+                    <span>Returning customer discount:</span>
+                    <span class="pd-field-value" id="pd-tier-value">0</span>
+                </div>
+                <p class="pd-tier-help" id="pd-tier-help">How many Reviv appliances have you bought before?</p>
+                <div class="pd-tier" id="pd-tier-group" role="group" aria-labelledby="pd-tier-help">
+                    <button class="pd-tier-btn is-active" type="button" data-tier="0" data-label="0" aria-pressed="true">
+                        <strong>0</strong>
+                    </button>
+                    <button class="pd-tier-btn" type="button" data-tier="1" data-label="1" aria-pressed="false">
+                        <strong>1</strong>
+                    </button>
+                    <button class="pd-tier-btn" type="button" data-tier="2" data-label="2 or more" aria-pressed="false">
+                        <strong>2 or more</strong>
+                    </button>
+                </div>
+            </div>
+            {%- endif %}
 
             {% render 'product-terms', section: section, product_name: 'R3 appliance' %}
 
@@ -1520,17 +1549,16 @@
             /* ---- variant selection ---- */
             var PRODUCT_URL =
                 "https://getreviv.in/products/r3-revivthree-without-support";
-            var VARIANTS = { yellow: {}, clear: {} }, AVAILABLE = {};
+            var VARIANTS = { yellow: {}, clear: {} }, AVAILABLE = {}, PRICES = {};
             {%- for v in at_r3.variants -%}
-              {%- if v.option3 == '0' -%}
                 {%- assign at_parts = v.option1 | split: '/' -%}
                 {%- assign at_size = at_parts[0] | strip | downcase -%}
                 {%- assign at_col = at_parts[1] | strip | downcase -%}
                 {%- if at_size == 'medium' -%}{%- assign at_size = 'm' -%}{%- elsif at_size == 'large' -%}{%- assign at_size = 'l' -%}{%- else -%}{%- assign at_size = 'xl' -%}{%- endif -%}
                 {%- if v.option2 contains 'Support' -%}{%- assign at_pkg = 'support' -%}{%- else -%}{%- assign at_pkg = 'only' -%}{%- endif %}
-            (VARIANTS[{{ at_col | json }}] = VARIANTS[{{ at_col | json }}] || {})[{{ at_size | json }}] = Object.assign(VARIANTS[{{ at_col | json }}][{{ at_size | json }}] || {}, { {{ at_pkg }}: "{{ v.id }}" });
+            (VARIANTS[{{ at_col | json }}] = VARIANTS[{{ at_col | json }}] || {})[{{ at_size | json }}] = Object.assign(VARIANTS[{{ at_col | json }}][{{ at_size | json }}] || {}, { "{{ at_pkg }}|{{ v.option3 }}": "{{ v.id }}" });
             AVAILABLE["{{ v.id }}"] = {{ v.available | json }};
-              {%- endif -%}
+            PRICES["{{ v.id }}"] = { cents: {{ v.price }}, text: {{ v.price | money_with_currency | strip_html | json }} };
             {%- endfor %}
 
             var HERO_MEDIA = {
@@ -1612,14 +1640,37 @@
                 ],
             };
 
-            var state = { size: "m", color: "yellow", pkg: "only" };
+            var state = { size: "m", color: "yellow", pkg: "only", tier: "0" };
+
+            function variantId(pkg, tier) {
+                var sizes = VARIANTS[state.color] && VARIANTS[state.color][state.size];
+                return sizes && sizes[pkg + "|" + tier];
+            }
+
+            /* package cards show the price for the chosen returning-customer tier */
+            function renderPrices() {
+                document.querySelectorAll("#pd-package-group [data-package]").forEach(function (card) {
+                    var pkg = card.getAttribute("data-package");
+                    var now = PRICES[variantId(pkg, state.tier)];
+                    var full = PRICES[variantId(pkg, "0")];
+                    var el = card.querySelector(".pd-package-price");
+                    if (!el || !now) return;
+                    el.textContent = "";
+                    if (full && full.cents > now.cents) {
+                        var was = document.createElement("s");
+                        was.textContent = full.text;
+                        el.appendChild(was);
+                    }
+                    el.appendChild(document.createTextNode(now.text));
+                });
+            }
             var ctaText = {
                 only: "Start Now",
                 support: "Start Now",
             };
 
             function currentUrl() {
-                var id = VARIANTS[state.color][state.size][state.pkg];
+                var id = variantId(state.pkg, state.tier);
                 var url = PRODUCT_URL + "?variant=" + id;
                 var qs = window.location.search;
                 if (qs) {
@@ -1638,7 +1689,16 @@
             function render() {
                 var url = currentUrl();
                 var label = ctaText[state.pkg];
-                var vid = VARIANTS[state.color] && VARIANTS[state.color][state.size] && VARIANTS[state.color][state.size][state.pkg];
+                var vid = variantId(state.pkg, state.tier);
+                renderPrices();
+                document.querySelectorAll("#pd-size-group [data-size]").forEach(function (el) {
+                    var sizes = VARIANTS[state.color] && VARIANTS[state.color][el.getAttribute("data-size")];
+                    var id = sizes && sizes[state.pkg + "|" + state.tier];
+                    var out = !(id && AVAILABLE[id]);
+                    el.classList.toggle("is-out", out);
+                    if (out) el.setAttribute("aria-label", el.getAttribute("data-label") + ", sold out in this color");
+                    else el.removeAttribute("aria-label");
+                });
                 var inStock = !!(vid && AVAILABLE[vid]);
                 if (!inStock) label = "Sold out";
                 var buyBtn = document.getElementById("pd-buy-btn");
@@ -1699,6 +1759,12 @@
                     setFieldValue("pd-package-value", btn);
                 },
             );
+            wireGroup("pd-tier-group", "data-tier", "tier", function (btn) {
+                setFieldValue("pd-tier-value", btn);
+                document.querySelectorAll("#pd-tier-group [data-tier]").forEach(function (el) {
+                    el.setAttribute("aria-pressed", el === btn ? "true" : "false");
+                });
+            });
 
             render();
 

@@ -750,6 +750,13 @@
         box-shadow: 0 0 0 1px var(--pd-selected-border);
     }
 
+    .pd-pill.is-out {
+        color: var(--pd-text-muted);
+        border-style: dashed;
+        text-decoration: line-through;
+        opacity: 0.55;
+    }
+
     .pd-pill.is-active small {
         color: var(--pd-text-muted);
     }
@@ -1034,6 +1041,50 @@
         padding-left: 2.8rem;
         display: grid;
         gap: 0.3rem;
+    }
+
+    .pd-package-price s {
+        margin-right: 0.45rem;
+        font-size: var(--fs-sm);
+        font-weight: 600;
+        color: var(--pd-text-muted);
+    }
+
+    .pd-tier-help {
+        margin: 0 0 0.6rem;
+        font-size: var(--fs-sm);
+        color: var(--pd-text-muted);
+        line-height: 1.4;
+    }
+
+    .pd-tier {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.5rem;
+    }
+
+    .pd-tier-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.15rem;
+        min-height: 3.4rem;
+        padding: 0.5rem 0.4rem;
+        border: 1.5px solid var(--pd-border);
+        border-radius: 0.9rem;
+        background: var(--pd-surface);
+        color: var(--pd-text);
+        font: inherit;
+        font-size: var(--fs-sm);
+        line-height: 1.25;
+        text-align: center;
+        cursor: pointer;
+    }
+
+    .pd-tier-btn.is-active {
+        border-color: var(--pd-selected-border);
+        box-shadow: 0 0 0 1.5px var(--pd-selected-border);
     }
 
     .pd-package-tag {
@@ -2639,6 +2690,12 @@
         margin: 1.2rem 0 -0.2rem;
         font-size: 0.95rem;
         color: var(--pd-text);
+    }
+
+    /* root font is 16px here (10px on the rest of the site), so the snippet's
+       own rem size came out about 1.6x too big */
+    #reviv-pdp .product-terms-notice {
+        font-size: clamp(0.72rem, 0.2vw + 0.68rem, 0.8rem);
     }
 
     #reviv-pdp .product-terms-checkbox {
