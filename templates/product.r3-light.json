@@ -8,10 +8,9 @@
  * ------------------------------------------------------------
  */
 {
-  "layout": "theme.custom-pdp",
   "sections": {
     "main": {
-      "type": "AT-r3-light-us",
+      "type": "AT_r3_pdp",
       "settings": {}
     }
   },
