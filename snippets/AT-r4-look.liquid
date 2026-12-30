@@ -1,0 +1,41 @@
+{%- comment -%}
+  R4 homepage look for bundle pages (ClickUp z91464wdya): Inter Tight headings,
+  Inter body, cream page ground. Colors themselves live in each section (recolor.py).
+  Rendered at the top of every AT_*bundle section and AT_bundles_collection; bundle templates use the default (native) layout.
+{%- endcomment -%}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+  html:root {
+    --r4l-head: 'Inter Tight', 'Inter', system-ui, sans-serif;
+    --r4l-body: 'Inter', system-ui, sans-serif;
+    --bk-serif: var(--r4l-head);
+    --bk-sans: var(--r4l-body);
+    --font-heading: var(--r4l-head);
+  }
+  html body { background-color: #fffcf3; font-family: var(--r4l-body); }
+  html body h1, html body h2, html body h3, html body h4 { font-family: var(--r4l-head) !important; letter-spacing: -0.02em; }
+  html body #bx { font-family: var(--r4l-body); }
+  /* bundle pages now use the native layout: the sections' own CSS hides the native header and
+     footer (they were built for a bare layout), so force those back on */
+  html body .shopify-section-group-header-group,
+  html body .shopify-section-group-footer-group { display: block !important; }
+  html body sticky-header.header-wrapper { display: block !important; }
+  html body .shopify-section-group-footer-group footer.footer { display: block !important; }
+  /* the sections reset every .page-width to full bleed; give the native header and footer theirs back */
+  html body .shopify-section-group-header-group .page-width,
+  html body .shopify-section-group-footer-group .page-width {
+    max-width: var(--page-width, 120rem) !important; width: auto !important;
+    margin: 0 auto !important; padding: 0 1.5rem !important;
+  }
+  @media screen and (min-width: 750px) {
+    html body .shopify-section-group-header-group .page-width,
+    html body .shopify-section-group-footer-group .page-width { padding: 0 5rem !important; }
+  }
+  /* and hide each section's own bar, header and footer instead */
+  html body .bk-bar, html body .bk-header, html body .bk-footer,
+  html body .pd-sale-bar, html body #pd-header, html body .pd-float-nav, html body .pd-footer,
+  html body .rb-bar, html body .rb-header, html body .rb-footer { display: none !important; }
+</style>
+

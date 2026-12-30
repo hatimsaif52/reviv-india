@@ -1,0 +1,301 @@
+{% render 'AT-r4-look' %}
+{%- render 'AT-pdp-v3-style' -%}
+<!-- India port of the US AT_r4_pdp page. Prices and stock are live from the product. -->
+{%- liquid
+  assign bk_images = product.media | where: "media_type", "image"
+  assign bk_v = product.variants.first
+  for v in product.variants
+    assign vt0 = v.title | downcase
+    unless vt0 contains 'with support'
+      assign bk_v = v
+      break
+    endunless
+  endfor
+  for v in product.variants
+    unless v.available
+      continue
+    endunless
+    assign o2 = v.option2 | downcase
+    if o2 contains 'with support'
+      continue
+    endif
+    if v.option3 != blank and v.option3 != product.options_with_values[2].values.first
+      continue
+    endif
+    assign bk_v = v
+    break
+  endfor
+  if product.selected_variant and product.selected_variant.available
+    assign bk_v = product.selected_variant
+  endif
+  capture bk_status
+    render 'r4a-status', product: product, mode: 'auto'
+  endcapture
+  assign bk_status = bk_status | strip
+  assign bk_btn = 'Add to cart'
+  unless product.available
+    assign bk_btn = 'Sold out'
+  endunless
+  if bk_status contains 'preorder' and product.available
+    assign bk_btn = 'Pre-order'
+  endif
+  assign pr = product.metafields.reviews.rating.value.rating
+  assign pc = product.metafields.reviews.rating_count.value
+-%}
+<main id="bk-pdp">
+  <section class="bk-hero" id="bk-hero">
+    <div class="bk-gallery">
+      <div class="bk-main">
+        {%- if bk_images.size > 0 -%}
+        <img id="bk-main-img" src="{{ bk_images.first | image_url: width: 1100 }}" alt="{{ bk_images.first.alt | default: product.title | escape }}" width="1400" height="1400" fetchpriority="high" decoding="async">
+        {%- endif -%}
+      </div>
+      <div class="bk-thumbs" role="tablist" aria-label="Product images">
+        {%- for m in bk_images -%}
+        <button class="bk-thumb{% if forloop.first %} is-active{% endif %}" type="button" data-src="{{ m | image_url: width: 1100 }}" data-alt="{{ m.alt | default: product.title | escape }}" aria-label="Image {{ forloop.index }}">
+          <img src="{{ m | image_url: width: 160 }}" alt="" width="72" height="72" loading="lazy">
+        </button>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="bk-buy">
+      <a class="bk-proof" href="#bk-who">{% if pr and pc > 0 %}<span class="bk-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>{% endif %}<span>{% if pr and pc > 0 %}Rated {{ pr | round: 1 }}/5 ({{ pc }} reviews) &middot; {% endif %}30,000+ users</span></a>
+      <h1>{{ product.title | escape }}</h1>
+      <p class="bk-sub">Direct fit night guard. No boiling, no molding, no dentist visit.</p>
+
+      <div class="bk-price-box">
+        <div class="bk-price-row">
+          <span class="bk-price" id="bk-price">{{ bk_v.price | money_without_trailing_zeros }}</span>
+          <span class="bk-was" id="bk-was" hidden></span>
+          <span class="bk-save" id="bk-save" hidden></span>
+        </div>
+        <p class="bk-save-note">Free shipping. 1-year replacement warranty.</p>
+      </div>
+
+      {%- for option in product.options_with_values -%}
+        {%- assign on = option.name | downcase -%}
+        {%- if forloop.index0 == 0 -%}
+      <div class="bk-opt" data-opt-index="0" data-kind="size">
+        <div class="bk-opt-label">Size: <span class="bk-opt-val" data-opt-val></span><a class="bk-size-link" href="#bk-size">Size guide</a></div>
+        <div class="bk-opt-parts" data-values='{{ option.values | json | escape }}'></div>
+      </div>
+        {%- elsif on contains 'how many' or on contains 'purchased' -%}
+      <details class="bk-own" data-opt-index="{{ forloop.index0 }}" data-kind="own">
+        <summary>Already own a Reviv? Get the returning customer price</summary>
+        <div class="bk-btns" data-values='{{ option.values | json | escape }}'></div>
+        <p>How many Reviv appliances have you bought before?</p>
+      </details>
+        {%- else -%}
+      <div class="bk-opt" data-opt-index="{{ forloop.index0 }}" data-kind="plan">
+        <div class="bk-opt-label">Choose your R4</div>
+        <div class="bk-plans" data-values='{{ option.values | json | escape }}'></div>
+      </div>
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if product.available -%}
+      <p class="bk-ship"><span class="bk-dot" aria-hidden="true"></span> Ships free within 48 hours.</p>
+      {%- else -%}
+      <p class="bk-ship">Sold out right now in every size.</p>
+      {%- endif -%}
+      {%- comment -%} India: consent is the Add to cart click with this notice {%- endcomment -%}
+      {%- render 'product-terms', product: product, product_name: 'R4 appliance', terms_id: 'template--r4pdp__main', skip_validation_js: true -%}
+      <button class="bk-cta" id="bk-buy" type="button" data-variant="{{ bk_v.id }}" data-label="{{ bk_btn }}"{% unless product.available %} disabled{% endunless %}>{{ bk_btn }}</button>
+<div class="bk-trust">
+        <div class="bk-trust-item"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h12v11h-12z"/><path d="M14.5 10h3.6l3.4 3.6v3.9h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg><span>Free delivery across India</span></div>
+        <div class="bk-trust-item"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.6v5.2c0 4.4-2.9 8.1-7 9.6-4.1-1.5-7-5.2-7-9.6V5.6L12 3z"/><path d="M9 12l2.1 2.1L15.4 9.8"/></svg><span>1-year replacement warranty</span></div>
+        <div class="bk-trust-item"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9" rx="1.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span>Secure checkout</span></div>
+      </div>
+      <ul class="bk-benefits">
+        <li><span class="bk-tick" aria-hidden="true">&#10003;</span><span><strong>Ready out of the box.</strong> Direct fit in your size. No boiling, no impression kit, no lab wait.</span></li>
+        <li><span class="bk-tick" aria-hidden="true">&#10003;</span><span><strong>Wedge-shaped.</strong> Higher at the back and lower at the front, so it sits the way your bite does.</span></li>
+        <li><span class="bk-tick" aria-hidden="true">&#10003;</span><span><strong>Softer than R3.</strong> 50 shore against 65, for an easier first week.</span></li>
+        <li><span class="bk-tick" aria-hidden="true">&#10003;</span><span><strong>Covered for a year.</strong> One free replacement per customer account.</span></li>
+      </ul>
+    </div>
+  </section>
+
+
+  <section class="bk-who" id="bk-who">
+    <div class="bk-inner">
+      <div class="bk-head" style="margin-bottom: 20px"><div class="bk-kicker">Who it is for</div><h2>Is R4 the right one for you?</h2></div>
+      <div class="bk-who-grid">
+        <div class="bk-who-card"><strong>New to Reviv</strong><span>R4 is our softest night guard, so it is easier on the teeth and gums while you get used to it.</span></div>
+        <div class="bk-who-card"><strong>Found other guards too hard</strong><span>The softer material and wedge shape are made to feel more comfortable from the first nights.</span></div>
+        <div class="bk-who-card"><strong>Want no setup</strong><span>Pick your size and wear it. No boiling, no molding and no appointments.</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="bk-section bk-dark">
+    <div class="bk-inner bk-why">
+      <div class="bk-why-img">
+        {%- assign why_img = bk_images[0] | default: bk_images.first -%}
+        {%- if why_img -%}<img src="{{ why_img | image_url: width: 1100 }}" alt="{{ why_img.alt | default: product.title | escape }}" loading="lazy" width="1100" height="1100">{%- endif -%}
+      </div>
+      <div>
+        <div class="bk-kicker">What is new</div>
+        <h2>Built on R3. Easier to wear.</h2>
+        <ul class="bk-spec">
+          <li>Wedge shape: higher at the back, lower at the front</li>
+          <li>Softer material: 50 shore, against 65 on R3</li>
+          <li>Front opening only, with a separator so your front teeth cannot slide through</li>
+          <li>No side or bottom holes</li>
+          <li>Medium, Large and XL</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bk-section" id="bk-how">
+    <div class="bk-inner">
+      <div class="bk-head"><div class="bk-kicker">How it works</div><h2>Three steps. All of them easy.</h2></div>
+      <ol class="bk-steps">
+        <li class="bk-step"><div class="bk-step-img"><video class="bk-step-vid" muted loop playsinline preload="none" poster="{{ 'r4-how-1.jpg' | asset_url }}" src="{{ 'r4-how-1.mp4' | asset_url }}" width="324" height="404" aria-hidden="true"></video><span class="bk-step-n">1</span></div><div class="bk-step-txt"><h3>Take it out and wash it</h3><p>It arrives ready to wear. No boiling and no molding.</p></div></li>
+        <li class="bk-step"><div class="bk-step-img"><video class="bk-step-vid" muted loop playsinline preload="none" poster="{{ 'r4-how-2.jpg' | asset_url }}" src="{{ 'r4-how-2.mp4' | asset_url }}" width="324" height="404" aria-hidden="true"></video><span class="bk-step-n">2</span></div><div class="bk-step-txt"><h3>Wear it to sleep</h3><p>Plus 2 to 3 hours during the day. The first few nights can feel snug, and that settles.</p></div></li>
+        <li class="bk-step"><div class="bk-step-img"><video class="bk-step-vid" muted loop playsinline preload="none" poster="{{ 'r4-how-3.jpg' | asset_url }}" src="{{ 'r4-how-3.mp4' | asset_url }}" width="324" height="404" aria-hidden="true"></video><span class="bk-step-n">3</span></div><div class="bk-step-txt"><h3>Wash it and let it dry</h3><p>That is the whole routine.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+
+  <section class="bk-section" style="padding-top: 0" id="bk-expect">
+    <div class="bk-inner">
+      <div class="bk-head"><div class="bk-kicker">What to expect</div><h2>What should I expect from doing Reviv?</h2><p class="bk-lead">Everyone is different. This is what people often describe, not a promise.</p></div>
+      <ol class="bk-tl">
+        <li><b>1 week</b><ul><li>Likely some initial discomfort in the teeth and gums</li><li>It may take a few nights to get used to sleeping with it</li></ul></li>
+        <li><b>1 month</b><ul><li>The mouthguard starts to feel more comfortable</li><li>You might notice some differences in how your teeth fit together</li><li>Many users find their jaw feels less tense in the mornings</li></ul></li>
+        <li><b>1 year</b><ul><li>You may feel like you function a bit better, for example with concentration</li><li>You may notice a bit more energy and stamina</li><li>You may feel better about how you look</li></ul></li>
+        <li><b>2 years</b><ul><li>The mouthguard alone may have plateaued, and you may be doing the stretches recommended in the community</li><li>You may feel things are still improving, slowly</li><li>You may feel more resilient and in a steadier mood day to day</li></ul></li>
+      </ol>
+    </div>
+  </section>
+  <section class="bk-section" style="padding-top: 0">
+    <div class="bk-inner">
+      <div class="bk-head"><div class="bk-kicker">The value</div><h2>R4 vs a dentist night guard</h2></div>
+      <table class="bk-compare"><thead><tr><th></th><th scope="col">Dentist night guard</th><th scope="col" class="bk-us">Reviv R4</th></tr></thead><tbody>
+        <tr><th scope="row">Price</th><td>Varies by dentist</td><td class="bk-us"><span data-bk-base>{{ bk_v.price | money_without_trailing_zeros }}</span></td></tr>
+        <tr><th scope="row">Fit</th><td>Impressions, lab wait</td><td class="bk-us">Direct fit, out of the box</td></tr>
+        <tr><th scope="row">Appointments</th><td>Fitting and follow-up visits</td><td class="bk-us">None</td></tr>
+        <tr><th scope="row">Warranty</th><td>Depends on your dentist</td><td class="bk-us">1-year replacement warranty</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+
+  <section class="bk-section bk-size" id="bk-size" style="padding-top: 0">
+    <div class="bk-inner bk-size-grid">
+      <div>
+        <div class="bk-kicker">Size guide</div>
+        <h2>Find your size in a minute</h2>
+        <p class="bk-lead">Measure from the outer edge of one upper back molar to the outer edge of the other.</p>
+        <table class="bk-size-table"><thead><tr><th scope="col">Size</th><th scope="col">Molar to molar</th></tr></thead><tbody><tr><th scope="row">Medium</th><td>50 to 62 mm</td></tr>
+<tr><th scope="row">Large</th><td>63 to 73 mm</td></tr>
+<tr><th scope="row">XL</th><td>74 mm or more</td></tr></tbody></table>
+        <p class="bk-note">Right on the edge between two sizes? Go one size larger. The video shows exactly where to measure.</p>
+      </div>
+      <div class="bk-video-embed bk-video-embed--short">
+        <iframe src="https://www.youtube-nocookie.com/embed/rbCX5ABbtpY?rel=0" title="The R4 size guide" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  {%- capture bk_rv -%}{%- assign rv_handles = "r4-revivfour,r3-revivthree-without-support" | split: "," -%}
+      {%- for rv_handle in rv_handles -%}
+        {%- assign rv_product = all_products[rv_handle] -%}
+        {%- assign rv_count = rv_product.metafields.reviews.rating_count.value | default: 0 -%}
+        {%- if rv_product != empty and rv_product != null and rv_count > 0 -%}
+          {%- assign rv_legacy = false -%}
+          {%- if rv_product.metafields.judgeme.widget.size > 20 -%}{%- assign rv_legacy = true -%}{%- endif -%}
+          <div class="bk-rv-block">
+            <h3 class="bk-rv-title">{{ rv_product.title | escape }}</h3>
+            <div style="clear: both"></div>
+            <div class="jdgm-widget jdgm-review-widget" data-product-title="{{ rv_product.title | escape }}" data-id="{{ rv_product.id }}" data-product-id="{{ rv_product.id }}" data-widget="review" data-auto-install="false" data-shop-reviews="false" data-shop-reviews-count="{{ shop.metafields.judgeme.shop_reviews_count | default: 0 | escape }}" data-empty-state="empty_widget" data-entry-point="review_widget.js" data-entry-key="review-widget/main.js">
+              {%- if rv_legacy -%}<div class="jdgm-legacy-widget-content" style="display: none">{{ rv_product.metafields.judgeme.widget }}</div>{%- endif -%}
+            </div>
+            {%- if rv_product.metafields.judgeme.review_widget_data -%}
+            <script>
+              window.jdgm = window.jdgm || {};
+              jdgm.data = jdgm.data || {};
+              jdgm.data.reviewWidget = jdgm.data.reviewWidget || {};
+              jdgm.data.reviewWidget[{{ rv_product.id }}] = {{ rv_product.metafields.judgeme.review_widget_data }};
+            </script>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}{%- endcapture -%}
+  {%- if bk_rv contains 'bk-rv-block' -%}
+  <section class="bk-section" id="bk-reviews">
+    <div class="bk-inner">
+      <div class="bk-head"><div class="bk-kicker">Reviews</div><h2>What customers say</h2></div>
+      <p class="bk-rv-note">R4 is new and builds on R3, so R3 reviews are shown here too.</p>
+      {{ bk_rv }}
+    </div>
+  </section>
+  {%- endif -%}
+
+
+  <section class="bk-section" id="bk-science">
+    <div class="bk-inner">
+      <div class="bk-head"><div class="bk-kicker">Go deeper</div><h2>The problem</h2></div>
+      <div class="bk-sci">
+        <div class="bk-sci-row"><img src="https://cdn.shopify.com/s/files/1/0706/4243/4289/files/reviv-health-chart-dark.jpg?v=1797348690" alt="Line chart of ADHD and OCD, chronic fatigue, depression and anxiety, postural issues and obesity, all rising since 1950" loading="lazy" width="1600" height="1200"><div><h3>People today are having more physical and mental health issues than ever before</h3><ul><li>Postural issues</li><li>Depression and anxiety</li><li>Chronic fatigue and poor energy</li><li>ADHD, OCD and more</li><li>Obesity</li></ul></div></div>
+        <div class="bk-sci-row"><img src="https://cdn.shopify.com/s/files/1/0706/4243/4289/files/Image2_8ffe8f15-95f3-4c1c-9abf-cc0979add509.webp?v=1769430302&amp;width=1100" alt="" loading="lazy" width="1100" height="800"><div><h3>The usual ways of fighting these things are falling short</h3><ul><li>Pharmaceuticals</li><li>Diet and eating healthy</li><li>Exercise</li><li>Medical procedures</li></ul></div></div>
+        <div class="bk-sci-row"><img src="https://cdn.shopify.com/s/files/1/0706/4243/4289/files/Image3_37154a95-7e67-422e-9c75-13854b2b64c8.webp?v=1769430303&amp;width=1100" alt="" loading="lazy" width="1100" height="800"><div><h3>We at Reviv believe there might be a structural root cause</h3><ul><li>There is a set of physics that holds the body up, and we believe the teeth play a part in it</li><li>We believe the skull can collapse inwards over time as the teeth change</li><li>We believe the curve of spee, how the upper and lower teeth come together, reflects this</li></ul></div></div>
+        <div class="bk-head bk-sci-head"><h2>The solution</h2></div>
+        <div class="bk-sci-row"><img src="https://cdn.shopify.com/s/files/1/0706/4243/4289/files/CleanShot_2026-09-23_at_5.27.49_PM_2x_ce9e09fc-6a31-41e0-a668-cdf629765afd.png?v=1790155691&amp;width=1100" alt="" loading="lazy" width="1100" height="800"><div><h3>A simple mouthguard is our answer to that structural idea</h3><ul><li>The mouthguard acts like a doorstop that keeps the jaw from fully closing</li><li>We believe this gently stretches the soft tissue in the mouth and around the skull</li></ul></div></div>
+        <div class="bk-sci-row"><img src="{{ 'r4-next-morning.jpg' | asset_url }}" alt="Woman stretching by a window in the morning with a Reviv R4 on the bedside table" loading="lazy" width="1400" height="1050"><div><h3>What we believe happens next</h3><ul><li>We believe the jaw can settle toward a more balanced position over time</li><li>We believe the body may function better, and feel stronger and more flexible, as a result</li></ul></div></div>
+      </div>
+      <p class="bk-disclaimer" style="color: var(--bk-muted)">This is Reviv's own theory. It is not medical advice and R4 is not a treatment for any condition.</p>
+    </div>
+  </section>
+  <section class="bk-section" id="bk-faq" style="padding-top: 0">
+    <div class="bk-inner">
+      <div class="bk-head"><div class="bk-kicker">FAQ</div><h2>Questions, answered</h2></div>
+      <div class="bk-faqs">
+        <details class="bk-faq"><summary>Does R4 need boiling or molding?<span class="bk-plus" aria-hidden="true"></span></summary><div class="bk-faq-body"><p>No. R4 is direct fit. There is no boiling, no impression kit and no lab step. It comes ready to wear out of the box.</p></div></details>
+        <details class="bk-faq"><summary>What is different about R4?<span class="bk-plus" aria-hidden="true"></span></summary><div class="bk-faq-body"><p>R4 is wedge-shaped, higher at the back and lower at the front, so it sits the way your bite does. It has no side or bottom holes, a separator across the front opening so your front teeth cannot slide through, and it is softer than R3.</p></div></details>
+        <details class="bk-faq"><summary>Which size do I need?<span class="bk-plus" aria-hidden="true"></span></summary><div class="bk-faq-body"><p>Measure from the outer edge of one upper back molar to the outer edge of the other. Medium is 50 to 62 mm, Large is 63 to 73 mm and XL is 74 mm or more. The size guide video above shows how.</p></div></details>
+        <details class="bk-faq"><summary>What does Support add?<span class="bk-plus" aria-hidden="true"></span></summary><div class="bk-faq-body"><p>R4 with Support includes 1 year of access to the Reviv community, where you can message Ken directly and have your questions answered. The mouthguard and the warranty are the same either way.</p></div></details>
+        <details class="bk-faq"><summary>Will the first few nights feel strange?<span class="bk-plus" aria-hidden="true"></span></summary><div class="bk-faq-body"><p>Usually, yes. The first few nights can feel snug while you get used to it. That is normal and it settles as you adjust.</p></div></details>
+        <details class="bk-faq"><summary>Is there a warranty?<span class="bk-plus" aria-hidden="true"></span></summary><div class="bk-faq-body"><p>Yes. Every R4 comes with a 1-year replacement warranty, with or without Support. It covers one free replacement per customer account.</p></div></details>
+        <details class="bk-faq"><summary>When will my order arrive?<span class="bk-plus" aria-hidden="true"></span></summary><div class="bk-faq-body"><p>Orders usually ship within 48 hours, and you get a tracking number by email as soon as yours is on its way. Delivery usually takes 5 to 14 days.</p></div></details>
+        
+      </div>
+    </div>
+  </section>
+
+  <section class="bk-section bk-dark bk-final">
+    <div class="bk-inner">
+      <div class="bk-kicker">Direct fit night guard</div>
+      <h2>{{ product.title | escape }}</h2>
+      <p class="bk-lead"><span data-bk-price>{{ bk_v.price | money_without_trailing_zeros }}</span> &middot; Free shipping &middot; 1-year warranty</p>
+      <button class="bk-cta bk-buy-alt" type="button"{% unless product.available %} disabled{% endunless %}>{{ bk_btn }}</button>
+    </div>
+  </section>
+
+  <section class="bk-section bk-dark bk-cmp-sec" id="bk-compare-guards">
+    <div class="bk-inner">
+      <div class="bk-cmp">
+        <h2>Need help selecting which Reviv mouthguard is best for you?</h2>
+        <div class="bk-cmp-row">
+          <div class="bk-cmp-img"><img src="https://cdn.shopify.com/s/files/1/0706/4243/4289/files/REVIV-Mouthguard-Lineup-Collection-png-2172x724--11-30-2026_04_43_PM.png?width=1200" srcset="https://cdn.shopify.com/s/files/1/0706/4243/4289/files/REVIV-Mouthguard-Lineup-Collection-png-2172x724--11-30-2026_04_43_PM.png?width=600 600w, https://cdn.shopify.com/s/files/1/0706/4243/4289/files/REVIV-Mouthguard-Lineup-Collection-png-2172x724--11-30-2026_04_43_PM.png?width=1200 1200w" sizes="(max-width: 989px) 90vw, 60rem" alt="Reviv mouthguards side by side" loading="lazy" width="2172" height="724"></div>
+          <div class="bk-cmp-go"><strong>Compare Reviv mouthguards</strong><a class="bk-cmp-btn" href="/pages/how-to-choose-reviv-appliances">Go</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="bk-sticky" id="bk-sticky" aria-hidden="true">
+    {%- if bk_images.size > 0 -%}<img src="{{ bk_images.first | image_url: width: 120 }}" alt="" width="46" height="46" loading="lazy">{%- endif -%}
+    <div class="bk-sticky-txt"><strong>{{ product.title | escape }}</strong><span><b data-bk-price>{{ bk_v.price | money_without_trailing_zeros }}</b> &middot; <span data-bk-size></span></span></div>
+    <button class="bk-cta bk-buy-alt" type="button"{% unless product.available %} disabled{% endunless %}>{{ bk_btn }}</button>
+  </div>
+</main>
+
+{%- render 'AT-pdp-v3-script', product: product, bk_v: bk_v, pdp_name: 'R4', pdp_only_note: 'Mouthguard, free shipping, 1-year warranty.' -%}
+
+{% schema %}
+{
+  "name": "AT R4 product page",
+  "settings": []
+}
+{% endschema %}
