@@ -231,5 +231,37 @@
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) play(e.target); else e.target.pause(); }); }, { rootMargin: "20% 0px" });
     vids.forEach(function (v) { io.observe(v); });
   })();
+  /* Keep the chat button visible but above the sticky buy bar, so it never covers Add to cart */
+  (function () {
+    var bar = document.getElementById("bk-sticky");
+    if (!bar || !window.MutationObserver) return;
+    var tries = 0;
+    function start() {
+      var host = document.getElementById("klink-chat-widget-container");
+      var box = host && host.shadowRoot && host.shadowRoot.querySelector(".klink-chat.fixed");
+      if (!box) { if (tries++ < 60) setTimeout(start, 500); return; }
+      var st = document.createElement("style");
+      st.setAttribute("data-remfix", "1");
+      st.textContent = ":host([data-at-lift]) .klink-chat.fixed { bottom: var(--at-chat-lift) !important; }";
+      host.shadowRoot.appendChild(st);
+      function sync() {
+        /* chat window open: leave it where the chat app puts it, so its close button stays on screen */
+        var open = [].some.call(box.querySelectorAll("*"), function (e) { var r = e.getBoundingClientRect(); return r.height > 300 && r.width > 200 && getComputedStyle(e).visibility !== "hidden" && getComputedStyle(e).opacity !== "0"; });
+        if (bar.classList.contains("is-on") && !open) {
+          var gap = window.innerWidth < 990 ? 0 : 32;
+          host.style.setProperty("--at-chat-lift", (bar.offsetHeight + gap) + "px");
+          host.setAttribute("data-at-lift", "");
+        } else host.removeAttribute("data-at-lift");
+      }
+      new MutationObserver(sync).observe(bar, { attributes: true, attributeFilter: ["class"] });
+      var queued = false;
+      new MutationObserver(function () {
+        if (queued) return; queued = true;
+        setTimeout(function () { queued = false; sync(); }, 120);
+      }).observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style"] });
+      window.addEventListener("resize", sync);
+      sync();
+    }
+    start();
+  })();
 </script>
-
