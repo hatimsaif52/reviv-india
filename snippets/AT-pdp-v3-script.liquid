@@ -221,6 +221,30 @@
   })();
 </script>
 <script>
+  /* Size guide video: the player loads on tap. Without this script the cover still opens YouTube. */
+  (function () {
+    document.querySelectorAll("[data-bk-yt]").forEach(function (c) {
+      c.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        var f = document.createElement("iframe");
+        f.title = c.getAttribute("data-title");
+        f.allow = "autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+        f.allowFullscreen = true;
+        f.referrerPolicy = "strict-origin-when-cross-origin";
+        f.src = "https://www.youtube-nocookie.com/embed/" + c.getAttribute("data-bk-yt") + "?autoplay=1&playsinline=1&rel=0";
+        c.parentNode.replaceChild(f, c);
+        f.focus();
+      });
+    });
+    document.querySelectorAll("[data-bk-vid]").forEach(function (c) {
+      var v = c.parentNode.querySelector("video");
+      v.addEventListener("play", function () { c.remove(); }, { once: true });
+      c.addEventListener("click", function () { var p = v.play(); if (p && p.catch) p.catch(function () { c.remove(); }); v.focus(); });
+    });
+  })();
+</script>
+<script>
   /* How-to clips: load and play only when on screen */
   (function () {
     var vids = document.querySelectorAll(".bk-step-vid");
